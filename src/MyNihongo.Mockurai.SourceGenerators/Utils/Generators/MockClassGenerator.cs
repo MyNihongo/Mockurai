@@ -265,7 +265,7 @@ internal static class MockClassGenerator
 			{
 				var symbol = mock.PropertyOrField;
 				var symbolName = symbol?.Name;
-				var accessibility = symbol.GetVerifySequenceContextFieldAccessibility();
+				var accessibility = GetVerifySequenceContextFieldAccessibility(symbol, mock.Type);
 
 				if (accessibility.IsInternal)
 					ctorAccessibility = accessibility;
@@ -442,12 +442,15 @@ internal static class MockClassGenerator
 		}
 	}
 
-	private static Accessibility GetVerifySequenceContextFieldAccessibility(this ISymbol? symbol)
+	/// <summary>
+	/// The field must not be more accessible than the mocked type, e.g. a private mock of an internal type in a public class
+	/// </summary>
+	private static Accessibility GetVerifySequenceContextFieldAccessibility(ISymbol? symbol, ITypeSymbol mockedType)
 	{
-		if (symbol is null)
-			return Accessibility.Public;
+		if (symbol is not null && symbol.DeclaredAccessibility.IsInternal)
+			return Accessibility.Internal;
 
-		return symbol.DeclaredAccessibility.IsInternal
+		return mockedType.IsEffectivelyInternalType
 			? Accessibility.Internal
 			: Accessibility.Public;
 	}
