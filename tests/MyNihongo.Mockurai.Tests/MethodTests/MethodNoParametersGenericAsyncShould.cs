@@ -176,6 +176,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TInvoke>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -183,6 +190,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TInvoke>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -341,6 +354,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TReturn>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -348,6 +368,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TReturn>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -582,6 +608,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TInvoke>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -589,6 +622,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TInvoke>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -747,6 +786,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TReturn>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -754,6 +800,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TReturn>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"IInterface<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -1170,6 +1222,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TInvoke>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -1177,6 +1236,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TInvoke>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -1264,6 +1329,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TInvoke>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -1271,6 +1343,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TInvoke>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -1357,6 +1435,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TInvoke>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -1364,6 +1449,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TInvoke>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -1453,6 +1544,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TInvoke>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -1460,6 +1558,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TInvoke>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -1712,6 +1816,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TReturn>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -1719,6 +1830,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TReturn>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -1805,6 +1922,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TReturn>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -1812,6 +1936,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TReturn>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -2230,6 +2360,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TInvoke>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -2237,6 +2374,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TInvoke>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -2324,6 +2467,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TInvoke>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -2331,6 +2481,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TInvoke>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -2417,6 +2573,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TInvoke>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -2424,6 +2587,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TInvoke>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -2513,6 +2682,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TInvoke>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -2520,6 +2696,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TInvoke>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -2772,6 +2954,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TReturn>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -2779,6 +2968,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TReturn>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);
@@ -2865,6 +3060,13 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public void VerifyInvokeAsync<TReturn>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				invokeAsync0Invocation.Verify(times, _invocationProviders);
@@ -2872,6 +3074,12 @@ public sealed class MethodNoParametersGenericAsyncShould : MethodGenericTestsBas
 
 			public long VerifyInvokeAsync<TReturn>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TReturn)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(TReturn), static key => $"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation)_invokeAsync0Invocation.GetOrAdd(typeof(TReturn), static key => new Invocation($"Class<{typeof(T).Name}>.InvokeAsync<{key.Name}>()"));
 				return invokeAsync0Invocation.Verify(index, _invocationProviders);

@@ -798,6 +798,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<TInvoke>(in It<TInvoke> param, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})"));
 				invoke0Invocation.Verify(param.ValueSetup, times, _invocationProviders);
@@ -805,6 +812,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<TInvoke>(in It<TInvoke> param, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})"));
 				return invoke0Invocation.Verify(param.ValueSetup, index, _invocationProviders);
@@ -886,6 +899,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<TInvoke>(in It<TInvoke> param, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})"));
 				invoke0Invocation.Verify(param.ValueSetup, times, _invocationProviders);
@@ -893,6 +913,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<TInvoke>(in It<TInvoke> param, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})"));
 				return invoke0Invocation.Verify(param.ValueSetup, index, _invocationProviders);
@@ -974,6 +1000,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<TInvoke>(in ItOut<TInvoke> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "out"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -981,6 +1014,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<TInvoke>(in ItOut<TInvoke> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "out"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -1069,6 +1108,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<TInvoke>(in ItOut<TInvoke> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "out"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -1076,6 +1122,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<TInvoke>(in ItOut<TInvoke> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "out"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -1165,6 +1217,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<TInvoke>(in ItIn<TInvoke> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "in"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -1172,6 +1231,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<TInvoke>(in ItIn<TInvoke> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "in"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -1253,6 +1318,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<TInvoke>(in ItIn<TInvoke> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "in"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -1260,6 +1332,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<TInvoke>(in ItIn<TInvoke> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "in"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -1341,6 +1419,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<TInvoke>(in ItRef<TInvoke> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "ref"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -1348,6 +1433,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<TInvoke>(in ItRef<TInvoke> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "ref"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -1429,6 +1520,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<TInvoke>(in ItRef<TInvoke> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "ref"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -1436,6 +1534,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<TInvoke>(in ItRef<TInvoke> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "ref"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -1517,6 +1621,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<TInvoke>(in ItRefReadOnly<TInvoke> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "ref readonly"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -1524,6 +1635,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<TInvoke>(in ItRefReadOnly<TInvoke> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "ref readonly"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -1605,6 +1722,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<TInvoke>(in ItRefReadOnly<TInvoke> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "ref readonly"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -1612,6 +1736,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<TInvoke>(in ItRefReadOnly<TInvoke> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(TInvoke)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(TInvoke), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation<TInvoke>)_invoke0Invocation.GetOrAdd(typeof(TInvoke), static key => new Invocation<TInvoke>($"IInterface<{typeof(T).Name}>.Invoke<{key.Name}>({{0}})", prefix: "ref readonly"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -2468,6 +2598,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<T1, T2>(in It<T1> param, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})"));
 				invoke0Invocation.Verify(param.ValueSetup, times, _invocationProviders);
@@ -2475,6 +2612,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<T1, T2>(in It<T1> param, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})"));
 				return invoke0Invocation.Verify(param.ValueSetup, index, _invocationProviders);
@@ -2556,6 +2699,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<T1, T2>(in It<T1> param, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})"));
 				invoke0Invocation.Verify(param.ValueSetup, times, _invocationProviders);
@@ -2563,6 +2713,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<T1, T2>(in It<T1> param, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})"));
 				return invoke0Invocation.Verify(param.ValueSetup, index, _invocationProviders);
@@ -2644,6 +2800,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<T1, T2>(in ItOut<T1> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "out"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -2651,6 +2814,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<T1, T2>(in ItOut<T1> value, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "out"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -2739,6 +2908,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<T1, T2>(in ItOut<T1> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "out"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -2746,6 +2922,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<T1, T2>(in ItOut<T1> value, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "out"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -2835,6 +3017,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<T1, T2>(in ItIn<T1> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "in"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -2842,6 +3031,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<T1, T2>(in ItIn<T1> value, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "in"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -2923,6 +3118,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<T1, T2>(in ItIn<T1> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "in"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -2930,6 +3132,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<T1, T2>(in ItIn<T1> value, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "in"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -3011,6 +3219,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<T1, T2>(in ItRef<T1> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -3018,6 +3233,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<T1, T2>(in ItRef<T1> value, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -3099,6 +3320,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<T1, T2>(in ItRef<T1> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -3106,6 +3334,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<T1, T2>(in ItRef<T1> value, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -3187,6 +3421,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<T1, T2>(in ItRefReadOnly<T1> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref readonly"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -3194,6 +3435,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<T1, T2>(in ItRefReadOnly<T1> value, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref readonly"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -3275,6 +3522,13 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public void VerifyInvoke<T1, T2>(in ItRefReadOnly<T1> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref readonly"));
 				invoke0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -3282,6 +3536,12 @@ public sealed class MethodWithOneParameterGenericShould : MethodGenericTestsBase
 
 			public long VerifyInvoke<T1, T2>(in ItRefReadOnly<T1> value, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation<T1>)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface<{typeof(T).Name}>.Invoke<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref readonly"));
 				return invoke0Invocation.Verify(value.ValueSetup, index, _invocationProviders);

@@ -1585,6 +1585,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T>(in It<T> param, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})"));
 				invokeAsync0Invocation.Verify(param.ValueSetup, times, _invocationProviders);
@@ -1592,6 +1599,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T>(in It<T> param, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})"));
 				return invokeAsync0Invocation.Verify(param.ValueSetup, index, _invocationProviders);
@@ -1674,6 +1687,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T>(in It<T> param, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})"));
 				invokeAsync0Invocation.Verify(param.ValueSetup, times, _invocationProviders);
@@ -1681,6 +1701,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T>(in It<T> param, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})"));
 				return invokeAsync0Invocation.Verify(param.ValueSetup, index, _invocationProviders);
@@ -1763,6 +1789,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T1, T2>(in It<T1> param, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})"));
 				invokeAsync0Invocation.Verify(param.ValueSetup, times, _invocationProviders);
@@ -1770,6 +1803,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T1, T2>(in It<T1> param, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})"));
 				return invokeAsync0Invocation.Verify(param.ValueSetup, index, _invocationProviders);
@@ -1851,6 +1890,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T1, T2>(in It<T1> param, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})"));
 				invokeAsync0Invocation.Verify(param.ValueSetup, times, _invocationProviders);
@@ -1858,6 +1904,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T1, T2>(in It<T1> param, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [param.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})"));
 				return invokeAsync0Invocation.Verify(param.ValueSetup, index, _invocationProviders);
@@ -1939,6 +1991,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T>(in ItOut<T> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "out"));
 				invokeAsync0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -1946,6 +2005,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T>(in ItOut<T> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "out"));
 				return invokeAsync0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -2036,6 +2101,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T>(in ItOut<T> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "out"));
 				invokeAsync0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -2043,6 +2115,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T>(in ItOut<T> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "out"));
 				return invokeAsync0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -2133,6 +2211,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T1, T2>(in ItOut<T1> result, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "out"));
 				invokeAsync0Invocation.Verify(result.ValueSetup, times, _invocationProviders);
@@ -2140,6 +2225,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T1, T2>(in ItOut<T1> result, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "out"));
 				return invokeAsync0Invocation.Verify(result.ValueSetup, index, _invocationProviders);
@@ -2229,6 +2320,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T1, T2>(in ItOut<T1> result, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "out"));
 				invokeAsync0Invocation.Verify(result.ValueSetup, times, _invocationProviders);
@@ -2236,6 +2334,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T1, T2>(in ItOut<T1> result, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "out"));
 				return invokeAsync0Invocation.Verify(result.ValueSetup, index, _invocationProviders);
@@ -2325,6 +2429,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T>(in ItIn<T> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "in"));
 				invokeAsync0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -2332,6 +2443,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T>(in ItIn<T> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "in"));
 				return invokeAsync0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -2414,6 +2531,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T>(in ItIn<T> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "in"));
 				invokeAsync0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -2421,6 +2545,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T>(in ItIn<T> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "in"));
 				return invokeAsync0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -2503,6 +2633,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T1, T2>(in ItIn<T1> result, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "in"));
 				invokeAsync0Invocation.Verify(result.ValueSetup, times, _invocationProviders);
@@ -2510,6 +2647,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T1, T2>(in ItIn<T1> result, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "in"));
 				return invokeAsync0Invocation.Verify(result.ValueSetup, index, _invocationProviders);
@@ -2591,6 +2734,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T1, T2>(in ItIn<T1> result, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "in"));
 				invokeAsync0Invocation.Verify(result.ValueSetup, times, _invocationProviders);
@@ -2598,6 +2748,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T1, T2>(in ItIn<T1> result, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "in"));
 				return invokeAsync0Invocation.Verify(result.ValueSetup, index, _invocationProviders);
@@ -2679,6 +2835,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T>(in ItRef<T> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "ref"));
 				invokeAsync0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -2686,6 +2849,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T>(in ItRef<T> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "ref"));
 				return invokeAsync0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -2768,6 +2937,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T>(in ItRef<T> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "ref"));
 				invokeAsync0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -2775,6 +2951,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T>(in ItRef<T> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "ref"));
 				return invokeAsync0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -2857,6 +3039,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T1, T2>(in ItRef<T1> result, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref"));
 				invokeAsync0Invocation.Verify(result.ValueSetup, times, _invocationProviders);
@@ -2864,6 +3053,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T1, T2>(in ItRef<T1> result, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref"));
 				return invokeAsync0Invocation.Verify(result.ValueSetup, index, _invocationProviders);
@@ -2945,6 +3140,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T1, T2>(in ItRef<T1> result, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref"));
 				invokeAsync0Invocation.Verify(result.ValueSetup, times, _invocationProviders);
@@ -2952,6 +3154,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T1, T2>(in ItRef<T1> result, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref"));
 				return invokeAsync0Invocation.Verify(result.ValueSetup, index, _invocationProviders);
@@ -3033,6 +3241,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T>(in ItRefReadOnly<T> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "ref readonly"));
 				invokeAsync0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -3040,6 +3255,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T>(in ItRefReadOnly<T> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "ref readonly"));
 				return invokeAsync0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -3122,6 +3343,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T>(in ItRefReadOnly<T> value, in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					_invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "ref readonly"));
 				invokeAsync0Invocation.Verify(value.ValueSetup, times, _invocationProviders);
@@ -3129,6 +3357,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T>(in ItRefReadOnly<T> value, long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary();
+					return _invokeAsync0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.InvokeAsync<{key.Name}>({{0}})", [value.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary();
 				var invokeAsync0Invocation = (Invocation<T>)_invokeAsync0Invocation.GetOrAdd(typeof(T), static key => new Invocation<T>($"IInterface.InvokeAsync<{key.Name}>({{0}})", prefix: "ref readonly"));
 				return invokeAsync0Invocation.Verify(value.ValueSetup, index, _invocationProviders);
@@ -3211,6 +3445,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T1, T2>(in ItRefReadOnly<T1> result, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref readonly"));
 				invokeAsync0Invocation.Verify(result.ValueSetup, times, _invocationProviders);
@@ -3218,6 +3459,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T1, T2>(in ItRefReadOnly<T1> result, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref readonly"));
 				return invokeAsync0Invocation.Verify(result.ValueSetup, index, _invocationProviders);
@@ -3299,6 +3546,13 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public void VerifyInvokeAsync<T1, T2>(in ItRefReadOnly<T1> result, in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+					return;
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref readonly"));
 				invokeAsync0Invocation.Verify(result.ValueSetup, times, _invocationProviders);
@@ -3306,6 +3560,12 @@ public sealed class MethodWithOneParameterAsyncShould : MethodTestsBase
 
 			public long VerifyInvokeAsync<T1, T2>(in ItRefReadOnly<T1> result, long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invokeAsync0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", [result.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+				}
+
 				_invokeAsync0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invokeAsync0Invocation = (Invocation<T1>)_invokeAsync0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation<T1>($"IInterface.InvokeAsync<{key.Item1.Name}, {key.Item2.Name}>({{0}})", prefix: "ref readonly"));
 				return invokeAsync0Invocation.Verify(result.ValueSetup, index, _invocationProviders);

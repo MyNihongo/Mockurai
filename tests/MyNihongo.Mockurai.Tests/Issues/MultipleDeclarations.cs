@@ -430,6 +430,13 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public void VerifyInvoke<T>(in It<int> param1, in It<long> param2, in Times times)
 					{
+						if (Mock.AnyType.IsIn(typeof(T)))
+						{
+							_invoke0Invocation ??= new InvocationDictionary();
+							_invoke0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.Invoke<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+							return;
+						}
+
 						_invoke0Invocation ??= new InvocationDictionary();
 						var invoke0Invocation = (InvocationInt32Int64)_invoke0Invocation.GetOrAdd(typeof(T), static key => new InvocationInt32Int64($"IInterface.Invoke<{key.Name}>({{0}}, {{1}})"));
 						invoke0Invocation.Verify(param1.ValueSetup, param2.ValueSetup, times, _invocationProviders);
@@ -437,6 +444,12 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public long VerifyInvoke<T>(in It<int> param1, in It<long> param2, long index)
 					{
+						if (Mock.AnyType.IsIn(typeof(T)))
+						{
+							_invoke0Invocation ??= new InvocationDictionary();
+							return _invoke0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.Invoke<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+						}
+
 						_invoke0Invocation ??= new InvocationDictionary();
 						var invoke0Invocation = (InvocationInt32Int64)_invoke0Invocation.GetOrAdd(typeof(T), static key => new InvocationInt32Int64($"IInterface.Invoke<{key.Name}>({{0}}, {{1}})"));
 						return invoke0Invocation.Verify(param1.ValueSetup, param2.ValueSetup, index, _invocationProviders);
@@ -643,6 +656,13 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public void VerifyInvoke<T>(in It<int> param1, in It<long> param2, in Times times)
 					{
+						if (Mock.AnyType.IsIn(typeof(T)))
+						{
+							_invoke0Invocation ??= new InvocationDictionary();
+							_invoke0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.Invoke<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+							return;
+						}
+
 						_invoke0Invocation ??= new InvocationDictionary();
 						var invoke0Invocation = (InvocationInt32Int64)_invoke0Invocation.GetOrAdd(typeof(T), static key => new InvocationInt32Int64($"IInterface.Invoke<{key.Name}>({{0}}, {{1}})"));
 						invoke0Invocation.Verify(param1.ValueSetup, param2.ValueSetup, times, _invocationProviders);
@@ -650,6 +670,12 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public long VerifyInvoke<T>(in It<int> param1, in It<long> param2, long index)
 					{
+						if (Mock.AnyType.IsIn(typeof(T)))
+						{
+							_invoke0Invocation ??= new InvocationDictionary();
+							return _invoke0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.Invoke<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+						}
+
 						_invoke0Invocation ??= new InvocationDictionary();
 						var invoke0Invocation = (InvocationInt32Int64)_invoke0Invocation.GetOrAdd(typeof(T), static key => new InvocationInt32Int64($"IInterface.Invoke<{key.Name}>({{0}}, {{1}})"));
 						return invoke0Invocation.Verify(param1.ValueSetup, param2.ValueSetup, index, _invocationProviders);
@@ -858,6 +884,13 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public void VerifyInvoke<T>(in It<int> param1, in It<long> param2, in Times times)
 					{
+						if (Mock.AnyType.IsIn(typeof(T)))
+						{
+							_invoke0Invocation ??= new InvocationDictionary();
+							_invoke0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.Invoke<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+							return;
+						}
+
 						_invoke0Invocation ??= new InvocationDictionary();
 						var invoke0Invocation = (InvocationInt32Int64)_invoke0Invocation.GetOrAdd(typeof(T), static key => new InvocationInt32Int64($"IInterface.Invoke<{key.Name}>({{0}}, {{1}})"));
 						invoke0Invocation.Verify(param1.ValueSetup, param2.ValueSetup, times, _invocationProviders);
@@ -865,6 +898,12 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public long VerifyInvoke<T>(in It<int> param1, in It<long> param2, long index)
 					{
+						if (Mock.AnyType.IsIn(typeof(T)))
+						{
+							_invoke0Invocation ??= new InvocationDictionary();
+							return _invoke0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.Invoke<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+						}
+
 						_invoke0Invocation ??= new InvocationDictionary();
 						var invoke0Invocation = (InvocationInt32Int64)_invoke0Invocation.GetOrAdd(typeof(T), static key => new InvocationInt32Int64($"IInterface.Invoke<{key.Name}>({{0}}, {{1}})"));
 						return invoke0Invocation.Verify(param1.ValueSetup, param2.ValueSetup, index, _invocationProviders);
@@ -1417,6 +1456,13 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public void VerifyInvoke<TStuff>(in It<int> param1, in It<TStuff> param2, in Times times)
 					{
+						if (Mock.AnyType.IsIn(typeof(TStuff)))
+						{
+							_invoke0Invocation ??= new InvocationDictionary();
+							_invoke0Invocation.VerifyAnyType(typeof(TStuff), static key => $"IInterface.Invoke<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+							return;
+						}
+
 						_invoke0Invocation ??= new InvocationDictionary();
 						var invoke0Invocation = (InvocationInt32T1<TStuff>)_invoke0Invocation.GetOrAdd(typeof(TStuff), static key => new InvocationInt32T1<TStuff>($"IInterface.Invoke<{key.Name}>({{0}}, {{1}})"));
 						invoke0Invocation.Verify(param1.ValueSetup, param2.ValueSetup, times, _invocationProviders);
@@ -1424,6 +1470,12 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public long VerifyInvoke<TStuff>(in It<int> param1, in It<TStuff> param2, long index)
 					{
+						if (Mock.AnyType.IsIn(typeof(TStuff)))
+						{
+							_invoke0Invocation ??= new InvocationDictionary();
+							return _invoke0Invocation.VerifyAnyType(typeof(TStuff), static key => $"IInterface.Invoke<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+						}
+
 						_invoke0Invocation ??= new InvocationDictionary();
 						var invoke0Invocation = (InvocationInt32T1<TStuff>)_invoke0Invocation.GetOrAdd(typeof(TStuff), static key => new InvocationInt32T1<TStuff>($"IInterface.Invoke<{key.Name}>({{0}}, {{1}})"));
 						return invoke0Invocation.Verify(param1.ValueSetup, param2.ValueSetup, index, _invocationProviders);
@@ -1443,6 +1495,13 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public void VerifyInvoke2<TValue>(in It<int> param1, in It<TValue> param2, in Times times)
 					{
+						if (Mock.AnyType.IsIn(typeof(TValue)))
+						{
+							_invoke20Invocation ??= new InvocationDictionary();
+							_invoke20Invocation.VerifyAnyType(typeof(TValue), static key => $"IInterface.Invoke2<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+							return;
+						}
+
 						_invoke20Invocation ??= new InvocationDictionary();
 						var invoke20Invocation = (InvocationInt32T1<TValue>)_invoke20Invocation.GetOrAdd(typeof(TValue), static key => new InvocationInt32T1<TValue>($"IInterface.Invoke2<{key.Name}>({{0}}, {{1}})"));
 						invoke20Invocation.Verify(param1.ValueSetup, param2.ValueSetup, times, _invocationProviders);
@@ -1450,6 +1509,12 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public long VerifyInvoke2<TValue>(in It<int> param1, in It<TValue> param2, long index)
 					{
+						if (Mock.AnyType.IsIn(typeof(TValue)))
+						{
+							_invoke20Invocation ??= new InvocationDictionary();
+							return _invoke20Invocation.VerifyAnyType(typeof(TValue), static key => $"IInterface.Invoke2<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+						}
+
 						_invoke20Invocation ??= new InvocationDictionary();
 						var invoke20Invocation = (InvocationInt32T1<TValue>)_invoke20Invocation.GetOrAdd(typeof(TValue), static key => new InvocationInt32T1<TValue>($"IInterface.Invoke2<{key.Name}>({{0}}, {{1}})"));
 						return invoke20Invocation.Verify(param1.ValueSetup, param2.ValueSetup, index, _invocationProviders);
@@ -1649,6 +1714,13 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public void VerifyInvoke<TStuff>(in It<int> param1, in It<TStuff> param2, in Times times)
 					{
+						if (Mock.AnyType.IsIn(typeof(TStuff)))
+						{
+							_invoke0Invocation ??= new InvocationDictionary();
+							_invoke0Invocation.VerifyAnyType(typeof(TStuff), static key => $"IInterface.Invoke<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+							return;
+						}
+
 						_invoke0Invocation ??= new InvocationDictionary();
 						var invoke0Invocation = (InvocationInt32T1<TStuff>)_invoke0Invocation.GetOrAdd(typeof(TStuff), static key => new InvocationInt32T1<TStuff>($"IInterface.Invoke<{key.Name}>({{0}}, {{1}})"));
 						invoke0Invocation.Verify(param1.ValueSetup, param2.ValueSetup, times, _invocationProviders);
@@ -1656,6 +1728,12 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public long VerifyInvoke<TStuff>(in It<int> param1, in It<TStuff> param2, long index)
 					{
+						if (Mock.AnyType.IsIn(typeof(TStuff)))
+						{
+							_invoke0Invocation ??= new InvocationDictionary();
+							return _invoke0Invocation.VerifyAnyType(typeof(TStuff), static key => $"IInterface.Invoke<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+						}
+
 						_invoke0Invocation ??= new InvocationDictionary();
 						var invoke0Invocation = (InvocationInt32T1<TStuff>)_invoke0Invocation.GetOrAdd(typeof(TStuff), static key => new InvocationInt32T1<TStuff>($"IInterface.Invoke<{key.Name}>({{0}}, {{1}})"));
 						return invoke0Invocation.Verify(param1.ValueSetup, param2.ValueSetup, index, _invocationProviders);
@@ -1675,6 +1753,13 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public void VerifyInvoke2<TValue>(in It<TValue> param1, in It<int> param2, in Times times)
 					{
+						if (Mock.AnyType.IsIn(typeof(TValue)))
+						{
+							_invoke20Invocation ??= new InvocationDictionary();
+							_invoke20Invocation.VerifyAnyType(typeof(TValue), static key => $"IInterface.Invoke2<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+							return;
+						}
+
 						_invoke20Invocation ??= new InvocationDictionary();
 						var invoke20Invocation = (InvocationT1Int32<TValue>)_invoke20Invocation.GetOrAdd(typeof(TValue), static key => new InvocationT1Int32<TValue>($"IInterface.Invoke2<{key.Name}>({{0}}, {{1}})"));
 						invoke20Invocation.Verify(param1.ValueSetup, param2.ValueSetup, times, _invocationProviders);
@@ -1682,6 +1767,12 @@ public sealed class MultipleDeclarations : IssuesTestsBase
 
 					public long VerifyInvoke2<TValue>(in It<TValue> param1, in It<int> param2, long index)
 					{
+						if (Mock.AnyType.IsIn(typeof(TValue)))
+						{
+							_invoke20Invocation ??= new InvocationDictionary();
+							return _invoke20Invocation.VerifyAnyType(typeof(TValue), static key => $"IInterface.Invoke2<{key.Name}>({{0}}, {{1}})", [param1.ValueSetup.ToAnyTypeMatcher(), param2.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+						}
+
 						_invoke20Invocation ??= new InvocationDictionary();
 						var invoke20Invocation = (InvocationT1Int32<TValue>)_invoke20Invocation.GetOrAdd(typeof(TValue), static key => new InvocationT1Int32<TValue>($"IInterface.Invoke2<{key.Name}>({{0}}, {{1}})"));
 						return invoke20Invocation.Verify(param1.ValueSetup, param2.ValueSetup, index, _invocationProviders);

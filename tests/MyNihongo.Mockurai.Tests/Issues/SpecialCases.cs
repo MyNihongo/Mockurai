@@ -2087,7 +2087,7 @@ public sealed class SpecialCases : IssuesTestsBase
 						return _invocations;
 					}
 
-					private sealed class Item : IInvocation<(byte[] parameter1, int parameter2, int parameter3)>
+					private sealed class Item : IInvocation<(byte[] parameter1, int parameter2, int parameter3)>, IMatchableInvocation
 					{
 						private readonly (byte[] parameter1, int parameter2, int parameter3) _argument;
 						private readonly string? _jsonSnapshotParameter1, _jsonSnapshotParameter2, _jsonSnapshotParameter3;
@@ -2152,6 +2152,20 @@ public sealed class SpecialCases : IssuesTestsBase
 							return setupType == SetupType.Equivalent && !string.IsNullOrEmpty(_jsonSnapshotParameter3)
 								? _jsonSnapshotParameter3.DeserializeFromJson(_argument.parameter3)
 								: _argument.parameter3;
+						}
+
+						public bool Matches(object?[] parameters)
+						{
+							if (parameters[0] is ItSetup<byte[]> setup0 && !setup0.Check(GetParameter1(setup0.Type)))
+								return false;
+
+							if (parameters[1] is ItSetup<int> setup1 && !setup1.Check(GetParameter2(setup1.Type)))
+								return false;
+
+							if (parameters[2] is ItSetup<int> setup2 && !setup2.Check(GetParameter3(setup2.Type)))
+								return false;
+
+							return true;
 						}
 
 						public override string ToString()
@@ -2380,7 +2394,7 @@ public sealed class SpecialCases : IssuesTestsBase
 						return _invocations;
 					}
 
-					private sealed class Item : IInvocation<(byte[] parameter1, int parameter2, int parameter3, System.AsyncCallback? parameter4, object? parameter5)>
+					private sealed class Item : IInvocation<(byte[] parameter1, int parameter2, int parameter3, System.AsyncCallback? parameter4, object? parameter5)>, IMatchableInvocation
 					{
 						private readonly (byte[] parameter1, int parameter2, int parameter3, System.AsyncCallback? parameter4, object? parameter5) _argument;
 						private readonly string? _jsonSnapshotParameter1, _jsonSnapshotParameter2, _jsonSnapshotParameter3, _jsonSnapshotParameter4, _jsonSnapshotParameter5;
@@ -2477,6 +2491,26 @@ public sealed class SpecialCases : IssuesTestsBase
 							return setupType == SetupType.Equivalent && !string.IsNullOrEmpty(_jsonSnapshotParameter5)
 								? _jsonSnapshotParameter5.DeserializeFromJson(_argument.parameter5)
 								: _argument.parameter5;
+						}
+
+						public bool Matches(object?[] parameters)
+						{
+							if (parameters[0] is ItSetup<byte[]> setup0 && !setup0.Check(GetParameter1(setup0.Type)))
+								return false;
+
+							if (parameters[1] is ItSetup<int> setup1 && !setup1.Check(GetParameter2(setup1.Type)))
+								return false;
+
+							if (parameters[2] is ItSetup<int> setup2 && !setup2.Check(GetParameter3(setup2.Type)))
+								return false;
+
+							if (parameters[3] is ItSetup<System.AsyncCallback?> setup3 && !setup3.Check(GetParameter4(setup3.Type)))
+								return false;
+
+							if (parameters[4] is ItSetup<object?> setup4 && !setup4.Check(GetParameter5(setup4.Type)))
+								return false;
+
+							return true;
 						}
 
 						public override string ToString()
@@ -2709,7 +2743,7 @@ public sealed class SpecialCases : IssuesTestsBase
 						return _invocations;
 					}
 
-					private sealed class Item : IInvocation<(byte[] parameter1, int parameter2, int parameter3, System.Threading.CancellationToken parameter4)>
+					private sealed class Item : IInvocation<(byte[] parameter1, int parameter2, int parameter3, System.Threading.CancellationToken parameter4)>, IMatchableInvocation
 					{
 						private readonly (byte[] parameter1, int parameter2, int parameter3, System.Threading.CancellationToken parameter4) _argument;
 						private readonly string? _jsonSnapshotParameter1, _jsonSnapshotParameter2, _jsonSnapshotParameter3, _jsonSnapshotParameter4;
@@ -2790,6 +2824,23 @@ public sealed class SpecialCases : IssuesTestsBase
 							return setupType == SetupType.Equivalent && !string.IsNullOrEmpty(_jsonSnapshotParameter4)
 								? _jsonSnapshotParameter4.DeserializeFromJson(_argument.parameter4)
 								: _argument.parameter4;
+						}
+
+						public bool Matches(object?[] parameters)
+						{
+							if (parameters[0] is ItSetup<byte[]> setup0 && !setup0.Check(GetParameter1(setup0.Type)))
+								return false;
+
+							if (parameters[1] is ItSetup<int> setup1 && !setup1.Check(GetParameter2(setup1.Type)))
+								return false;
+
+							if (parameters[2] is ItSetup<int> setup2 && !setup2.Check(GetParameter3(setup2.Type)))
+								return false;
+
+							if (parameters[3] is ItSetup<System.Threading.CancellationToken> setup3 && !setup3.Check(GetParameter4(setup3.Type)))
+								return false;
+
+							return true;
 						}
 
 						public override string ToString()
@@ -2980,7 +3031,7 @@ public sealed class SpecialCases : IssuesTestsBase
 						return _invocations;
 					}
 
-					private sealed class Item : IInvocation<(long parameter1, System.IO.SeekOrigin parameter2)>
+					private sealed class Item : IInvocation<(long parameter1, System.IO.SeekOrigin parameter2)>, IMatchableInvocation
 					{
 						private readonly (long parameter1, System.IO.SeekOrigin parameter2) _argument;
 						private readonly string? _jsonSnapshotParameter1, _jsonSnapshotParameter2;
@@ -3029,6 +3080,17 @@ public sealed class SpecialCases : IssuesTestsBase
 							return setupType == SetupType.Equivalent && !string.IsNullOrEmpty(_jsonSnapshotParameter2)
 								? _jsonSnapshotParameter2.DeserializeFromJson(_argument.parameter2)
 								: _argument.parameter2;
+						}
+
+						public bool Matches(object?[] parameters)
+						{
+							if (parameters[0] is ItSetup<long> setup0 && !setup0.Check(GetParameter1(setup0.Type)))
+								return false;
+
+							if (parameters[1] is ItSetup<System.IO.SeekOrigin> setup1 && !setup1.Check(GetParameter2(setup1.Type)))
+								return false;
+
+							return true;
 						}
 
 						public override string ToString()
@@ -3199,7 +3261,7 @@ public sealed class SpecialCases : IssuesTestsBase
 						return _invocations;
 					}
 
-					private sealed class Item : IInvocation<(System.Memory<byte> parameter1, System.Threading.CancellationToken parameter2)>
+					private sealed class Item : IInvocation<(System.Memory<byte> parameter1, System.Threading.CancellationToken parameter2)>, IMatchableInvocation
 					{
 						private readonly (System.Memory<byte> parameter1, System.Threading.CancellationToken parameter2) _argument;
 						private readonly string? _jsonSnapshotParameter1, _jsonSnapshotParameter2;
@@ -3248,6 +3310,17 @@ public sealed class SpecialCases : IssuesTestsBase
 							return setupType == SetupType.Equivalent && !string.IsNullOrEmpty(_jsonSnapshotParameter2)
 								? _jsonSnapshotParameter2.DeserializeFromJson(_argument.parameter2)
 								: _argument.parameter2;
+						}
+
+						public bool Matches(object?[] parameters)
+						{
+							if (parameters[0] is ItSetup<System.Memory<byte>> setup0 && !setup0.Check(GetParameter1(setup0.Type)))
+								return false;
+
+							if (parameters[1] is ItSetup<System.Threading.CancellationToken> setup1 && !setup1.Check(GetParameter2(setup1.Type)))
+								return false;
+
+							return true;
 						}
 
 						public override string ToString()
@@ -3418,7 +3491,7 @@ public sealed class SpecialCases : IssuesTestsBase
 						return _invocations;
 					}
 
-					private sealed class Item : IInvocation<(System.ReadOnlyMemory<byte> parameter1, System.Threading.CancellationToken parameter2)>
+					private sealed class Item : IInvocation<(System.ReadOnlyMemory<byte> parameter1, System.Threading.CancellationToken parameter2)>, IMatchableInvocation
 					{
 						private readonly (System.ReadOnlyMemory<byte> parameter1, System.Threading.CancellationToken parameter2) _argument;
 						private readonly string? _jsonSnapshotParameter1, _jsonSnapshotParameter2;
@@ -3467,6 +3540,17 @@ public sealed class SpecialCases : IssuesTestsBase
 							return setupType == SetupType.Equivalent && !string.IsNullOrEmpty(_jsonSnapshotParameter2)
 								? _jsonSnapshotParameter2.DeserializeFromJson(_argument.parameter2)
 								: _argument.parameter2;
+						}
+
+						public bool Matches(object?[] parameters)
+						{
+							if (parameters[0] is ItSetup<System.ReadOnlyMemory<byte>> setup0 && !setup0.Check(GetParameter1(setup0.Type)))
+								return false;
+
+							if (parameters[1] is ItSetup<System.Threading.CancellationToken> setup1 && !setup1.Check(GetParameter2(setup1.Type)))
+								return false;
+
+							return true;
 						}
 
 						public override string ToString()
@@ -3637,7 +3721,7 @@ public sealed class SpecialCases : IssuesTestsBase
 						return _invocations;
 					}
 
-					private sealed class Item : IInvocation<(System.IO.Stream parameter1, int parameter2)>
+					private sealed class Item : IInvocation<(System.IO.Stream parameter1, int parameter2)>, IMatchableInvocation
 					{
 						private readonly (System.IO.Stream parameter1, int parameter2) _argument;
 						private readonly string? _jsonSnapshotParameter1, _jsonSnapshotParameter2;
@@ -3686,6 +3770,17 @@ public sealed class SpecialCases : IssuesTestsBase
 							return setupType == SetupType.Equivalent && !string.IsNullOrEmpty(_jsonSnapshotParameter2)
 								? _jsonSnapshotParameter2.DeserializeFromJson(_argument.parameter2)
 								: _argument.parameter2;
+						}
+
+						public bool Matches(object?[] parameters)
+						{
+							if (parameters[0] is ItSetup<System.IO.Stream> setup0 && !setup0.Check(GetParameter1(setup0.Type)))
+								return false;
+
+							if (parameters[1] is ItSetup<int> setup1 && !setup1.Check(GetParameter2(setup1.Type)))
+								return false;
+
+							return true;
 						}
 
 						public override string ToString()
@@ -3872,7 +3967,7 @@ public sealed class SpecialCases : IssuesTestsBase
 						return _invocations;
 					}
 
-					private sealed class Item : IInvocation<(System.IO.Stream parameter1, int parameter2, System.Threading.CancellationToken parameter3)>
+					private sealed class Item : IInvocation<(System.IO.Stream parameter1, int parameter2, System.Threading.CancellationToken parameter3)>, IMatchableInvocation
 					{
 						private readonly (System.IO.Stream parameter1, int parameter2, System.Threading.CancellationToken parameter3) _argument;
 						private readonly string? _jsonSnapshotParameter1, _jsonSnapshotParameter2, _jsonSnapshotParameter3;
@@ -3937,6 +4032,20 @@ public sealed class SpecialCases : IssuesTestsBase
 							return setupType == SetupType.Equivalent && !string.IsNullOrEmpty(_jsonSnapshotParameter3)
 								? _jsonSnapshotParameter3.DeserializeFromJson(_argument.parameter3)
 								: _argument.parameter3;
+						}
+
+						public bool Matches(object?[] parameters)
+						{
+							if (parameters[0] is ItSetup<System.IO.Stream> setup0 && !setup0.Check(GetParameter1(setup0.Type)))
+								return false;
+
+							if (parameters[1] is ItSetup<int> setup1 && !setup1.Check(GetParameter2(setup1.Type)))
+								return false;
+
+							if (parameters[2] is ItSetup<System.Threading.CancellationToken> setup2 && !setup2.Check(GetParameter3(setup2.Type)))
+								return false;
+
+							return true;
 						}
 
 						public override string ToString()
