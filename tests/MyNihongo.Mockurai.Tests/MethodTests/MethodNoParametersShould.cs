@@ -173,6 +173,13 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public void VerifyInvoke<T, TReturn>(in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T), typeof(TReturn))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T), typeof(TReturn)), static key => $"IInterface.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T), typeof(TReturn)), static key => new Invocation($"IInterface.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				invoke0Invocation.Verify(times, _invocationProviders);
@@ -180,6 +187,12 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public long VerifyInvoke<T, TReturn>(long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T), typeof(TReturn))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T), typeof(TReturn)), static key => $"IInterface.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T), typeof(TReturn)), static key => new Invocation($"IInterface.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				return invoke0Invocation.Verify(index, _invocationProviders);
@@ -260,6 +273,13 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public void VerifyInvoke<T>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.Invoke<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd(typeof(T), static key => new Invocation($"IInterface.Invoke<{key.Name}>()"));
 				invoke0Invocation.Verify(times, _invocationProviders);
@@ -267,6 +287,12 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public long VerifyInvoke<T>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(T), static key => $"IInterface.Invoke<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd(typeof(T), static key => new Invocation($"IInterface.Invoke<{key.Name}>()"));
 				return invoke0Invocation.Verify(index, _invocationProviders);
@@ -347,6 +373,13 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public void VerifyInvoke<T1, T2>(in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation($"IInterface.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				invoke0Invocation.Verify(times, _invocationProviders);
@@ -354,6 +387,12 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public long VerifyInvoke<T1, T2>(long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"IInterface.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation($"IInterface.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				return invoke0Invocation.Verify(index, _invocationProviders);
@@ -681,6 +720,13 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public void VerifyInvoke<T>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(T), static key => $"Class.Invoke<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd(typeof(T), static key => new Invocation($"Class.Invoke<{key.Name}>()"));
 				invoke0Invocation.Verify(times, _invocationProviders);
@@ -688,6 +734,12 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public long VerifyInvoke<T>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(T), static key => $"Class.Invoke<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd(typeof(T), static key => new Invocation($"Class.Invoke<{key.Name}>()"));
 				return invoke0Invocation.Verify(index, _invocationProviders);
@@ -773,6 +825,13 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public void VerifyInvoke<T, TReturn>(in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T), typeof(TReturn))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T), typeof(TReturn)), static key => $"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T), typeof(TReturn)), static key => new Invocation($"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				invoke0Invocation.Verify(times, _invocationProviders);
@@ -780,6 +839,12 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public long VerifyInvoke<T, TReturn>(long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T), typeof(TReturn))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T), typeof(TReturn)), static key => $"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T), typeof(TReturn)), static key => new Invocation($"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				return invoke0Invocation.Verify(index, _invocationProviders);
@@ -865,6 +930,13 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public void VerifyInvoke<T1, T2>(in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation($"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				invoke0Invocation.Verify(times, _invocationProviders);
@@ -872,6 +944,12 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public long VerifyInvoke<T1, T2>(long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation($"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				return invoke0Invocation.Verify(index, _invocationProviders);
@@ -957,6 +1035,13 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public void VerifyInvoke<T>(in Times times)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					_invoke0Invocation.VerifyAnyType(typeof(T), static key => $"Class.Invoke<{key.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd(typeof(T), static key => new Invocation($"Class.Invoke<{key.Name}>()"));
 				invoke0Invocation.Verify(times, _invocationProviders);
@@ -964,6 +1049,12 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public long VerifyInvoke<T>(long index)
 			{
+				if (Mock.AnyType.IsIn(typeof(T)))
+				{
+					_invoke0Invocation ??= new InvocationDictionary();
+					return _invoke0Invocation.VerifyAnyType(typeof(T), static key => $"Class.Invoke<{key.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd(typeof(T), static key => new Invocation($"Class.Invoke<{key.Name}>()"));
 				return invoke0Invocation.Verify(index, _invocationProviders);
@@ -1051,6 +1142,13 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public void VerifyInvoke<T, TReturn>(in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T), typeof(TReturn))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T), typeof(TReturn)), static key => $"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T), typeof(TReturn)), static key => new Invocation($"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				invoke0Invocation.Verify(times, _invocationProviders);
@@ -1058,6 +1156,12 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public long VerifyInvoke<T, TReturn>(long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T), typeof(TReturn))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T), typeof(TReturn)), static key => $"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T), typeof(TReturn)), static key => new Invocation($"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				return invoke0Invocation.Verify(index, _invocationProviders);
@@ -1145,6 +1249,13 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public void VerifyInvoke<T1, T2>(in Times times)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					_invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], times, _invocationProviders);
+					return;
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation($"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				invoke0Invocation.Verify(times, _invocationProviders);
@@ -1152,6 +1263,12 @@ public sealed class MethodNoParametersShould : MethodTestsBase
 
 			public long VerifyInvoke<T1, T2>(long index)
 			{
+				if (Mock.AnyType.IsIn((typeof(T1), typeof(T2))))
+				{
+					_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
+					return _invoke0Invocation.VerifyAnyType((typeof(T1), typeof(T2)), static key => $"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()", [], index, _invocationProviders);
+				}
+
 				_invoke0Invocation ??= new InvocationDictionary<(System.Type, System.Type)>();
 				var invoke0Invocation = (Invocation)_invoke0Invocation.GetOrAdd((typeof(T1), typeof(T2)), static key => new Invocation($"Class.Invoke<{key.Item1.Name}, {key.Item2.Name}>()"));
 				return invoke0Invocation.Verify(index, _invocationProviders);

@@ -143,7 +143,7 @@ public sealed class Invocation<TParameter> : IInvocationVerify, IInvocationProvi
 		return _invocations;
 	}
 
-	private sealed class Item : IInvocation<TParameter>
+	private sealed class Item : IInvocation<TParameter>, IMatchableInvocation
 	{
 		private readonly TParameter _parameter;
 		private readonly string? _jsonSnapshot;
@@ -176,6 +176,13 @@ public sealed class Invocation<TParameter> : IInvocationVerify, IInvocationProvi
 			return setupType == SetupType.Equivalent && !string.IsNullOrEmpty(_jsonSnapshot)
 				? _jsonSnapshot.DeserializeFromJson(_parameter)
 				: _parameter;
+		}
+
+		public bool Matches(object?[] parameters)
+		{
+			return parameters.Length == 0
+				|| parameters[0] is not ItSetup<TParameter> parameter
+				|| parameter.Check(GetParameter(parameter.Type));
 		}
 
 		public override string ToString()

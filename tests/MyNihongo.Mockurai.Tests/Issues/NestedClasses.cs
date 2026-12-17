@@ -121,6 +121,13 @@ public sealed class NestedClasses : TestsBase
 
 					public void VerifyExecute<T>(in It<string> processorName, in It<Issues.Tests.Container.ChangesHandler<T>> onChangesDelegate, in Times times)
 					{
+						if (Mock.AnyType.IsIn(typeof(T)))
+						{
+							_execute0Invocation ??= new InvocationDictionary();
+							_execute0Invocation.VerifyAnyType(typeof(T), static key => $"Container.Execute<{key.Name}>({{0}}, {{1}})", [processorName.ValueSetup.ToAnyTypeMatcher(), onChangesDelegate.ValueSetup.ToAnyTypeMatcher()], times, _invocationProviders);
+							return;
+						}
+
 						_execute0Invocation ??= new InvocationDictionary();
 						var execute0Invocation = (InvocationStringChangesHandlerT1<T>)_execute0Invocation.GetOrAdd(typeof(T), static key => new InvocationStringChangesHandlerT1<T>($"Container.Execute<{key.Name}>({{0}}, {{1}})"));
 						execute0Invocation.Verify(processorName.ValueSetup, onChangesDelegate.ValueSetup, times, _invocationProviders);
@@ -128,6 +135,12 @@ public sealed class NestedClasses : TestsBase
 
 					public long VerifyExecute<T>(in It<string> processorName, in It<Issues.Tests.Container.ChangesHandler<T>> onChangesDelegate, long index)
 					{
+						if (Mock.AnyType.IsIn(typeof(T)))
+						{
+							_execute0Invocation ??= new InvocationDictionary();
+							return _execute0Invocation.VerifyAnyType(typeof(T), static key => $"Container.Execute<{key.Name}>({{0}}, {{1}})", [processorName.ValueSetup.ToAnyTypeMatcher(), onChangesDelegate.ValueSetup.ToAnyTypeMatcher()], index, _invocationProviders);
+						}
+
 						_execute0Invocation ??= new InvocationDictionary();
 						var execute0Invocation = (InvocationStringChangesHandlerT1<T>)_execute0Invocation.GetOrAdd(typeof(T), static key => new InvocationStringChangesHandlerT1<T>($"Container.Execute<{key.Name}>({{0}}, {{1}})"));
 						return execute0Invocation.Verify(processorName.ValueSetup, onChangesDelegate.ValueSetup, index, _invocationProviders);

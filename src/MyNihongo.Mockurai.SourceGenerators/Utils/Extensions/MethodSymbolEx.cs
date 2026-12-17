@@ -247,6 +247,7 @@ internal static class MethodSymbolEx
 				.Indent(indent++).AppendLine("{");
 
 			@this
+				.AppendAnyTypeVerification(methodSymbol, mockedTypeSymbol, memberSymbol, verifyArgument: "times", isReturn: false, indent)
 				.Indent(indent)
 				.AppendInvocationDeclaration(methodSymbol, mockedTypeSymbol, memberSymbol, indent)
 				.AppendLine();
@@ -276,6 +277,7 @@ internal static class MethodSymbolEx
 				.Indent(indent++).AppendLine("{");
 
 			@this
+				.AppendAnyTypeVerification(methodSymbol, mockedTypeSymbol, memberSymbol, verifyArgument: "index", isReturn: true, indent)
 				.Indent(indent)
 				.AppendInvocationDeclaration(methodSymbol, mockedTypeSymbol, memberSymbol, indent)
 				.AppendLine();
@@ -720,8 +722,61 @@ internal static class MethodSymbolEx
 					.AppendInvocationType(methodSymbol);
 			}
 
-			@this.Append('(');
+			@this
+				.Append('(')
+				.AppendInvocationName(methodSymbol, mockedTypeSymbol, memberSymbol, genericTypes)
+				.TryAppendParameterPrefixes(methodSymbol);
 
+			// For GetOrAdd
+			if (!genericTypes.IsDefaultOrEmpty)
+				@this.Append(')');
+
+			return @this.Append(");");
+		}
+
+		/// <summary>
+		/// Verifies invocations across all generic type arguments if any of them contains <c>Mock.AnyType</c>
+		/// </summary>
+		private StringBuilder AppendAnyTypeVerification(IMethodSymbol methodSymbol, MockedTypeSymbol mockedTypeSymbol, MockedMemberSymbol memberSymbol, string verifyArgument, bool isReturn, int indent)
+		{
+			if (!methodSymbol.TryGetGenericTypes(mockedTypeSymbol, out var genericTypes))
+				return @this;
+
+			@this
+				.Indent(indent).Append("if (Mock.AnyType.IsIn(").AppendTypesDeclaration(genericTypes).AppendLine("))")
+				.Indent(indent++).AppendLine("{");
+
+			@this
+				.Indent(indent)
+				.AppendInvocationFieldName(memberSymbol.MemberName, methodSymbol.MethodKind)
+				.Append(" ??= new ")
+				.AppendInvocationType(methodSymbol, mockedTypeSymbol)
+				.AppendLine("();");
+
+			@this
+				.Indent(indent)
+				.AppendIf(isReturn, "return ")
+				.AppendInvocationFieldName(memberSymbol.MemberName, methodSymbol.MethodKind)
+				.Append(".VerifyAnyType(")
+				.AppendTypesDeclaration(genericTypes)
+				.Append(", static key => ")
+				.AppendInvocationName(methodSymbol, mockedTypeSymbol, memberSymbol, genericTypes)
+				.Append(", [")
+				.AppendParameterNames(methodSymbol.Parameters, suffix: MockGeneratorConst.Suffixes.ValueSetup + ".ToAnyTypeMatcher()")
+				.Append("], ")
+				.Append(verifyArgument)
+				.AppendLine(", _invocationProviders);");
+
+			if (!isReturn)
+				@this.Indent(indent).AppendLine("return;");
+
+			return @this
+				.Indent(--indent).AppendLine("}")
+				.AppendLine();
+		}
+
+		private StringBuilder AppendInvocationName(IMethodSymbol methodSymbol, MockedTypeSymbol mockedTypeSymbol, MockedMemberSymbol memberSymbol, ImmutableArray<ITypeSymbol> genericTypes)
+		{
 			var isStringInterpolated = !genericTypes.IsDefaultOrEmpty || (mockedTypeSymbol.TypeSymbol as INamedTypeSymbol)?.TypeArguments.Length > 0;
 			if (isStringInterpolated)
 				@this.Append('$');
@@ -753,15 +808,7 @@ internal static class MethodSymbolEx
 					break;
 			}
 
-			@this
-				.Append('"')
-				.TryAppendParameterPrefixes(methodSymbol);
-
-			// For GetOrAdd
-			if (!genericTypes.IsDefaultOrEmpty)
-				@this.Append(')');
-
-			return @this.Append(");");
+			return @this.Append('"');
 		}
 
 		private StringBuilder AppendInvocationDeclarationMethodName(ISymbol symbol, out int parameterPlaceholderIndex)

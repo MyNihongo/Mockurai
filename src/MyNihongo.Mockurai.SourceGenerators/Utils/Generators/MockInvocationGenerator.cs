@@ -47,7 +47,7 @@ internal static class MockInvocationGenerator
 			.Indent(2).AppendLine("return _invocations;")
 			.Indent(1).AppendLine("}")
 			.AppendLine()
-			.Indent(1).Append("private sealed class Item : IInvocation<").AppendArgumentTuple(methodSymbol, genericTypeOverride).AppendLine(">")
+			.Indent(1).Append("private sealed class Item : IInvocation<").AppendArgumentTuple(methodSymbol, genericTypeOverride).AppendLine(">, IMatchableInvocation")
 			.Indent(1).AppendLine("{")
 			.Indent(2).Append("private readonly ").AppendArgumentTuple(methodSymbol, genericTypeOverride).AppendLine(" _argument;")
 			.CreateItemFields(methodSymbol, indent: 2).AppendLine()
@@ -62,6 +62,8 @@ internal static class MockInvocationGenerator
 			.Indent(2).Append("public ").AppendArgumentTuple(methodSymbol, genericTypeOverride).AppendLine(" Arguments => _argument;")
 			.AppendLine()
 			.CreateItemGetMethods(methodSymbol, genericTypeOverride, indent: 2).AppendLine()
+			.AppendLine()
+			.CreateItemMatchesMethod(methodSymbol, genericTypeOverride, indent: 2).AppendLine()
 			.AppendLine()
 			.Indent(2).AppendLine("public override string ToString()")
 			.Indent(2).AppendLine("{")
@@ -465,6 +467,41 @@ internal static class MockInvocationGenerator
 			}
 
 			return stringBuilder;
+		}
+
+		/// <summary>
+		/// Matches the arguments against boxed matchers for verification across generic type arguments (see Mock.AnyType)
+		/// </summary>
+		private StringBuilder CreateItemMatchesMethod(IMethodSymbol methodSymbol, ImmutableDictionary<IParameterSymbol, StringTemplate> genericTypeOverride, int indent)
+		{
+			stringBuilder
+				.Indent(indent).AppendLine("public bool Matches(object?[] parameters)")
+				.Indent(indent++).AppendLine("{");
+
+			for (var i = 0; i < methodSymbol.Parameters.Length; i++)
+			{
+				var parameter = methodSymbol.Parameters[i];
+
+				var typeOverride = genericTypeOverride
+					.GetValueOrDefault(parameter)
+					.Build();
+
+				stringBuilder
+					.Indent(indent)
+					.Append("if (parameters[").Append(i).Append("] is ItSetup<")
+					.AppendType(parameter.Type, typeOverride)
+					.Append("> setup").Append(i)
+					.Append(" && !setup").Append(i)
+					.Append(".Check(Get")
+					.AppendParameterPropertyName(i)
+					.Append("(setup").Append(i).AppendLine(".Type)))")
+					.Indent(indent + 1).AppendLine("return false;")
+					.AppendLine();
+			}
+
+			return stringBuilder
+				.Indent(indent).AppendLine("return true;")
+				.Indent(--indent).Append('}');
 		}
 
 		private StringBuilder CreateToStringMethod(IMethodSymbol methodSymbol, int indent)

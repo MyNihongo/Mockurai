@@ -142,4 +142,22 @@ public readonly struct ItSetup<T> : IComparable<ItSetup<T>>, IEquatable<ItSetup<
 	{
 		return _toString?.Invoke() ?? "any";
 	}
+
+	/// <summary>
+	/// Boxes the matcher for <see cref="IMatchableInvocation.Matches"/>.
+	/// Arguments whose type contains <see cref="Mock.AnyType"/> cannot be compared, therefore they must match any value.
+	/// </summary>
+	/// <returns>The boxed matcher, or <see langword="null"/> when the type contains <see cref="Mock.AnyType"/>.</returns>
+	/// <exception cref="NotSupportedException">Thrown when the type contains <see cref="Mock.AnyType"/>, but the matcher is not <see cref="SetupType.Any"/>.</exception>
+	[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+	public object? ToAnyTypeMatcher()
+	{
+		if (!Mock.AnyType.Contains(typeof(T)))
+			return this;
+
+		if (Type != SetupType.Any)
+			throw new NotSupportedException($"Arguments of type {typeof(T).Name}, which contains {nameof(Mock.AnyType)}, can only be matched with It<{typeof(T).Name}>.Any(), but was: {ToString()}");
+
+		return null;
+	}
 }

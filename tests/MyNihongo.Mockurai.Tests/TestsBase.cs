@@ -660,6 +660,14 @@ public abstract class TestsBase
 				  			var {{x.GetParameterNameString()}} = stringBuilder.ToString();
 				  """;
 		}));
+		var verifyItemMatches = string.Join(Environment.NewLine + Environment.NewLine + "\t\t\t", types.Select(static (x, i) =>
+		{
+			return
+				$$"""
+				  if (parameters[{{i}}] is ItSetup<{{x.GetTypeString()}}> setup{{i}} && !setup{{i}}.Check(Get{{x.GetCamelCaseNameString()}}(setup{{i}}.Type)))
+				  				return false;
+				  """;
+		}));
 
 		var sourceCode =
 			$$"""
@@ -776,7 +784,7 @@ public abstract class TestsBase
 			  		return _invocations;
 			  	}
 
-			  	private sealed class Item : IInvocation<{{tupleType}}>
+			  	private sealed class Item : IInvocation<{{tupleType}}>, IMatchableInvocation
 			  	{
 			  		private readonly {{tupleType}} _argument;
 			  		private readonly string? {{jsonSnapshots}};
@@ -798,6 +806,13 @@ public abstract class TestsBase
 			  		public {{tupleType}} Arguments => _argument;
 
 			  		{{verifyItemGetParameterFunctions}}
+
+			  		public bool Matches(object?[] parameters)
+			  		{
+			  			{{verifyItemMatches}}
+
+			  			return true;
+			  		}
 
 			  		public override string ToString()
 			  		{
