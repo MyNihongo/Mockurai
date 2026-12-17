@@ -62,8 +62,7 @@ file static class MockExportsEx
 
 	// Only non-generic public types can be exported for now
 	public static bool IsExportable(this INamedTypeSymbol @this) =>
-		@this is { TypeArguments.Length: 0, DeclaredAccessibility: Accessibility.Public }
-		&& @this.TypeKind is TypeKind.Interface or TypeKind.Class;
+		@this is { TypeArguments.Length: 0, IsEffectivelyPublic: true, TypeKind: TypeKind.Interface or TypeKind.Class };
 
 	public static bool ReferencesAbstractions(this IAssemblySymbol @this)
 	{

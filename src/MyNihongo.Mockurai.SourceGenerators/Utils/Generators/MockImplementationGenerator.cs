@@ -110,7 +110,7 @@ internal static class MockImplementationGenerator
 			return Accessibility.Public;
 
 		// Libraries must not leak their internal mocks to the consuming assemblies
-		return isLibrary || typeSymbol.DeclaredAccessibility.IsInternal
+		return isLibrary || typeSymbol.IsEffectivelyInternal
 			? Accessibility.Internal
 			: Accessibility.Public;
 	}

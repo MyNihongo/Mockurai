@@ -6,6 +6,40 @@ internal static class SymbolEx
 	{
 		public bool IsPublic => @this.DeclaredAccessibility == Accessibility.Public;
 
+		/// <summary>
+		/// Whether the symbol is visible only within its assembly, considering all containing types (e.g. a public type nested in an internal type)
+		/// </summary>
+		public bool IsEffectivelyInternal
+		{
+			get
+			{
+				for (var symbol = @this; symbol is not null; symbol = symbol.ContainingType)
+				{
+					if (symbol.DeclaredAccessibility.IsInternal)
+						return true;
+				}
+
+				return false;
+			}
+		}
+
+		/// <summary>
+		/// Whether the symbol and all its containing types are public
+		/// </summary>
+		public bool IsEffectivelyPublic
+		{
+			get
+			{
+				for (var symbol = @this; symbol is not null; symbol = symbol.ContainingType)
+				{
+					if (symbol.DeclaredAccessibility != Accessibility.Public)
+						return false;
+				}
+
+				return true;
+			}
+		}
+
 		public bool CanOverride => @this is { IsStatic: false, IsSealed: false } && (@this.IsOverride || @this.IsVirtual || @this.IsAbstract);
 
 		public bool TryGetIndexerProperty(out IPropertySymbol indexerProperty)
