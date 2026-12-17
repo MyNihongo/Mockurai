@@ -11,7 +11,7 @@ internal static class EnumValuesEx
 			return @this switch
 			{
 				Accessibility.Private => "private",
-				Accessibility.ProtectedAndInternal => "private internal",
+				Accessibility.ProtectedAndInternal => "private protected",
 				Accessibility.Protected => "protected",
 				Accessibility.Internal => "internal",
 				Accessibility.ProtectedOrInternal => "protected internal",
