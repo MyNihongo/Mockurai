@@ -221,4 +221,304 @@ public sealed class NestedClasses : TestsBase
 		var ctx = CreateFixture(testCode, generatedSources);
 		await ctx.RunAsync(TestContext.Current.CancellationToken);
 	}
+
+	[Fact]
+	public async Task GenerateInternalForPublicInterfaceNestedInInternalInterface()
+	{
+		const string testCode =
+			"""
+			namespace Issues.Tests;
+
+			internal interface IOuter
+			{
+				public interface IInterface
+				{
+					void Invoke();
+				}
+			}
+
+			[MockuraiGenerate]
+			public abstract partial class TestsBase
+			{
+				internal partial IMock<IOuter.IInterface> InterfaceMock { get; }
+			}
+			""";
+
+		var ctx = CreateFixture(testCode, CreateGeneratedSources("Issues.Tests.IOuter.IInterface", "internal", "internal"));
+		await ctx.RunAsync(TestContext.Current.CancellationToken);
+	}
+
+	[Fact]
+	public async Task GenerateInternalForThreeLevelNestingWithInternalRoot()
+	{
+		const string testCode =
+			"""
+			namespace Issues.Tests;
+
+			internal class Outer1
+			{
+				public class Outer2
+				{
+					public interface IInterface
+					{
+						void Invoke();
+					}
+				}
+			}
+
+			[MockuraiGenerate]
+			public abstract partial class TestsBase
+			{
+				internal partial IMock<Outer1.Outer2.IInterface> InterfaceMock { get; }
+			}
+			""";
+
+		var ctx = CreateFixture(testCode, CreateGeneratedSources("Issues.Tests.Outer1.Outer2.IInterface", "internal", "internal"));
+		await ctx.RunAsync(TestContext.Current.CancellationToken);
+	}
+
+	[Fact]
+	public async Task GenerateInternalForFourLevelNestingWithInternalMiddle()
+	{
+		const string testCode =
+			"""
+			namespace Issues.Tests;
+
+			public class Outer1
+			{
+				internal class Outer2
+				{
+					public class Outer3
+					{
+						public interface IInterface
+						{
+							void Invoke();
+						}
+					}
+				}
+			}
+
+			[MockuraiGenerate]
+			public abstract partial class TestsBase
+			{
+				internal partial IMock<Outer1.Outer2.Outer3.IInterface> InterfaceMock { get; }
+			}
+			""";
+
+		var ctx = CreateFixture(testCode, CreateGeneratedSources("Issues.Tests.Outer1.Outer2.Outer3.IInterface", "internal", "internal"));
+		await ctx.RunAsync(TestContext.Current.CancellationToken);
+	}
+
+	[Fact]
+	public async Task GeneratePublicForFourLevelNestingWhenAllPublic()
+	{
+		const string testCode =
+			"""
+			namespace Issues.Tests;
+
+			public class Outer1
+			{
+				public class Outer2
+				{
+					public class Outer3
+					{
+						public interface IInterface
+						{
+							void Invoke();
+						}
+					}
+				}
+			}
+
+			[MockuraiGenerate]
+			public abstract partial class TestsBase
+			{
+				protected partial IMock<Outer1.Outer2.Outer3.IInterface> InterfaceMock { get; }
+			}
+			""";
+
+		var ctx = CreateFixture(testCode, CreateGeneratedSources("Issues.Tests.Outer1.Outer2.Outer3.IInterface", "protected", "public"));
+		await ctx.RunAsync(TestContext.Current.CancellationToken);
+	}
+
+	private static GeneratedSources CreateGeneratedSources(string typeName, string propertyAccessibility, string mockAccessibility)
+	{
+		var contextAccessibility = propertyAccessibility == "internal" ? "internal" : "public";
+
+		return
+		[
+			(
+				"TestsBase.g.cs",
+				$$"""
+				  #nullable enable
+				  namespace Issues.Tests;
+
+				  public partial class TestsBase
+				  {
+				  	// InterfaceMock
+				  	private readonly InterfaceMock _interfaceMock = new(InvocationIndex.CounterValue);
+				  	{{propertyAccessibility}} partial MyNihongo.Mockurai.IMock<{{typeName}}> InterfaceMock => _interfaceMock;
+
+				  	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+				  	protected virtual void VerifyNoOtherCalls()
+				  	{
+				  		InterfaceMock.VerifyNoOtherCalls();
+				  	}
+
+				  	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+				  	protected void VerifyInSequence(System.Action<VerifySequenceContext> verify)
+				  	{
+				  		var ctx = new VerifySequenceContext(
+				  			interfaceMock: InterfaceMock
+				  		);
+
+				  		verify(ctx);
+				  	}
+
+				  	protected class VerifySequenceContext
+				  	{
+				  		protected readonly VerifyIndex VerifyIndex;
+				  		{{contextAccessibility}} readonly IMockSequence<{{typeName}}> InterfaceMock;
+
+				  		{{contextAccessibility}} VerifySequenceContext(MyNihongo.Mockurai.IMock<{{typeName}}> interfaceMock)
+				  		{
+				  			VerifyIndex = new VerifyIndex();
+				  			InterfaceMock = new MockSequence<{{typeName}}>
+				  			{
+				  				VerifyIndex = VerifyIndex,
+				  				Mock = interfaceMock,
+				  			};
+				  		}
+
+				  		protected VerifySequenceContext(VerifySequenceContext ctx)
+				  		{
+				  			VerifyIndex = ctx.VerifyIndex;
+				  			InterfaceMock = ctx.InterfaceMock;
+				  		}
+				  	}
+				  }
+				  """
+			),
+			(
+				"InterfaceMock.g.cs",
+				$$"""
+				  #nullable enable
+				  namespace MyNihongo.Mockurai;
+
+				  {{mockAccessibility}} sealed class InterfaceMock : IMock<{{typeName}}>
+				  {
+				  	private readonly InvocationIndex.Counter _invocationIndex;
+				  	private readonly System.Func<System.Collections.Generic.IEnumerable<IInvocationProvider?>> _invocationProviders;
+				  	private Proxy? _proxy;
+
+				  	public InterfaceMock(InvocationIndex.Counter invocationIndex)
+				  	{
+				  		_invocationIndex = invocationIndex;
+				  		_invocationProviders = GetInvocations;
+				  	}
+
+				  	public {{typeName}} Object => _proxy ??= new Proxy(this);
+
+				  	public InvocationContainer Invocations => field ??= new InvocationContainer(this);
+
+				  	// Invoke
+				  	private Setup? _invoke0;
+				  	private Invocation? _invoke0Invocation;
+
+				  	public Setup SetupInvoke()
+				  	{
+				  		_invoke0 ??= new Setup();
+				  		_invoke0.Reset();
+				  		return _invoke0;
+				  	}
+
+				  	public void VerifyInvoke(in Times times)
+				  	{
+				  		_invoke0Invocation ??= new Invocation("IInterface.Invoke()");
+				  		_invoke0Invocation.Verify(times, _invocationProviders);
+				  	}
+
+				  	public long VerifyInvoke(long index)
+				  	{
+				  		_invoke0Invocation ??= new Invocation("IInterface.Invoke()");
+				  		return _invoke0Invocation.Verify(index, _invocationProviders);
+				  	}
+
+				  	public void VerifyNoOtherCalls()
+				  	{
+				  		_invoke0Invocation?.VerifyNoOtherCalls(_invocationProviders);
+				  	}
+
+				  	private System.Collections.Generic.IEnumerable<IInvocationProvider?> GetInvocations()
+				  	{
+				  		yield return _invoke0Invocation;
+				  	}
+
+				  	private sealed class Proxy : {{typeName}}
+				  	{
+				  		private readonly InterfaceMock _mock;
+
+				  		public Proxy(InterfaceMock mock)
+				  		{
+				  			_mock = mock;
+				  		}
+
+				  		public void Invoke()
+				  		{
+				  			_mock._invoke0Invocation ??= new Invocation("IInterface.Invoke()");
+				  			_mock._invoke0Invocation.Register(_mock._invocationIndex);
+				  			_mock._invoke0?.Invoke();
+				  		}
+				  	}
+
+				  	public sealed class InvocationContainer
+				  	{
+				  		private readonly InterfaceMock _mock;
+
+				  		public InvocationContainer(InterfaceMock mock)
+				  		{
+				  			_mock = mock;
+				  		}
+
+				  		public System.Collections.Generic.IEnumerable<IInvocation> Invoke => _mock._invoke0Invocation?.GetInvocations() ?? [];
+				  	}
+				  }
+
+				  public static partial class MockExtensions
+				  {
+				  	extension(IMock<{{typeName}}> @this)
+				  	{
+				  		{{mockAccessibility}} InterfaceMock.InvocationContainer Invocations => ((InterfaceMock)@this).Invocations;
+
+				  		{{mockAccessibility}} void VerifyNoOtherCalls() =>
+				  			((InterfaceMock)@this).VerifyNoOtherCalls();
+
+				  		// Invoke
+				  		{{mockAccessibility}} ISetup<System.Action> SetupInvoke() =>
+				  			((InterfaceMock)@this).SetupInvoke();
+
+				  		{{mockAccessibility}} void VerifyInvoke(in Times times) =>
+				  			((InterfaceMock)@this).VerifyInvoke(times);
+
+				  		{{mockAccessibility}} void VerifyInvoke(System.Func<Times> times) =>
+				  			((InterfaceMock)@this).VerifyInvoke(times());
+				  	}
+				  }
+
+				  public static partial class MockSequenceExtensions
+				  {
+				  	extension(IMockSequence<{{typeName}}> @this)
+				  	{
+				  		// Invoke
+				  		{{mockAccessibility}} void Invoke()
+				  		{
+				  			var nextIndex = ((InterfaceMock)@this.Mock).VerifyInvoke(@this.VerifyIndex);
+				  			@this.VerifyIndex.Set(nextIndex);
+				  		}
+				  	}
+				  }
+				  """
+			),
+		];
+	}
 }
