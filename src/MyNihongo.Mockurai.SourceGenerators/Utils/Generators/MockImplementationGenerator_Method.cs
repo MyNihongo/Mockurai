@@ -105,19 +105,17 @@ internal static class MockImplementationMethodGenerator
 		private StringBuilder AppendMethodDeclaration(IMethodSymbol methodSymbol)
 		{
 			stringBuilder
-				.AppendDeclaredAccessibility(methodSymbol)
-				.Append(' ')
-				.TryAppendOverride(methodSymbol)
+				.AppendProxyMemberModifiers(methodSymbol)
 				.Append(methodSymbol.ReturnType)
 				.Append(' ')
-				.Append(methodSymbol.Name)
+				.AppendProxyMemberName(methodSymbol)
 				.AppendGenericTypes(methodSymbol.TypeArguments)
 				.Append('(')
 				.AppendParameters(methodSymbol.Parameters)
 				.Append(')');
 
-			// overrides inherit constraints and cannot redeclare them
-			return methodSymbol.ContainingType.TypeKind == TypeKind.Class && methodSymbol.CanOverride
+			// overrides and explicit interface implementations inherit constraints and cannot redeclare them
+			return (methodSymbol.ContainingType.TypeKind == TypeKind.Class && methodSymbol.CanOverride) || methodSymbol.IsExplicitInterfaceImplementation
 				? stringBuilder
 				: stringBuilder.AppendGenericTypeConstraints(methodSymbol.TypeArguments);
 		}

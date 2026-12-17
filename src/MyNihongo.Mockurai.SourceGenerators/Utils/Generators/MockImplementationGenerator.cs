@@ -9,8 +9,11 @@ internal static class MockImplementationGenerator
 		var stringBuilder = new StringBuilder();
 		var typeString = typeSymbol.ToString();
 
+		var mockedTypeSymbol = new MockedTypeSymbol(typeSymbol, result.Compilation.Assembly);
+		var mockableMembers = GetMockableMembers(mockedTypeSymbol);
+
 		var isExported = exports.IsOwn(typeSymbol);
-		var accessibility = GetAccessibility(typeSymbol, isExported, exports.IsLibrary);
+		var accessibility = GetAccessibility(typeSymbol, mockableMembers, isExported, exports.IsLibrary);
 		var accessibilityString = accessibility.GetString();
 
 		var (constructor, mockClassName, genericTypes) = CreateMockClassName(stringBuilder, typeSymbol);
@@ -19,8 +22,6 @@ internal static class MockImplementationGenerator
 		var (extensionsClassName, sequenceExtensionsClassName) = isExported
 			? (mockClassName + "Extensions", mockClassName + "SequenceExtensions")
 			: ("MockExtensions", "MockSequenceExtensions");
-		var mockedTypeSymbol = new MockedTypeSymbol(typeSymbol);
-		var mockableMembers = GetMockableMembers(typeSymbol);
 
 		var source = stringBuilder
 			.AppendLine("#nullable enable")
@@ -104,16 +105,25 @@ internal static class MockImplementationGenerator
 		);
 	}
 
-	private static Accessibility GetAccessibility(ITypeSymbol typeSymbol, bool isExported, bool isLibrary)
+	private static Accessibility GetAccessibility(ITypeSymbol typeSymbol, IReadOnlyList<MockedMemberSymbol> mockableMembers, bool isExported, bool isLibrary)
 	{
 		if (isExported)
 			return Accessibility.Public;
 
-		// Libraries must not leak their internal mocks to the consuming assemblies
-		return isLibrary || typeSymbol.IsEffectivelyInternal
+		// Libraries must not leak their internal mocks to the consuming assemblies.
+		// Internal members might reference internal types, which cannot be exposed by a public mock.
+		return isLibrary || typeSymbol.IsEffectivelyInternal || mockableMembers.Any(static x => x.Symbol.DeclaredAccessibility.IsInternal)
 			? Accessibility.Internal
 			: Accessibility.Public;
 	}
+
+	/// <summary>
+	/// Extensions of internal members must not be visible outside the assembly
+	/// </summary>
+	private static Accessibility GetMemberAccessibility(MockedMemberSymbol member, Accessibility accessibility) =>
+		member.Symbol.DeclaredAccessibility.IsInternal
+			? Accessibility.Internal
+			: accessibility;
 
 	private static MockClassName CreateMockClassName(StringBuilder stringBuilder, ITypeSymbol typeSymbol)
 	{
@@ -133,12 +143,13 @@ internal static class MockImplementationGenerator
 		return (constructorName, constructorName + genericTypes, genericTypes);
 	}
 
-	private static IReadOnlyList<MockedMemberSymbol> GetMockableMembers(ITypeSymbol typeSymbol)
+	private static IReadOnlyList<MockedMemberSymbol> GetMockableMembers(MockedTypeSymbol mockedTypeSymbol)
 	{
+		var typeSymbol = mockedTypeSymbol.TypeSymbol;
 		var symbols = typeSymbol.TypeKind switch
 		{
-			TypeKind.Class => typeSymbol.GetOverridableMembers(),
-			TypeKind.Interface => typeSymbol.GetInterfaceMembers(),
+			TypeKind.Class => typeSymbol.GetOverridableMembers(mockedTypeSymbol.Assembly),
+			TypeKind.Interface => typeSymbol.GetInterfaceMembers(mockedTypeSymbol.Assembly),
 			_ => [],
 		};
 
@@ -293,7 +304,7 @@ internal static class MockImplementationGenerator
 				generatedCount++;
 			}
 
-			foreach (var member in typeSymbol.TypeSymbol.GetIrrelevantOverridableMembers().FilterMockableSymbols())
+			foreach (var member in typeSymbol.TypeSymbol.GetIrrelevantOverridableMembers(typeSymbol.Assembly).FilterMockableSymbols())
 			{
 				Action<StringBuilder, ISymbol, int>? handler = member.Kind switch
 				{
@@ -452,7 +463,7 @@ internal static class MockImplementationGenerator
 				}
 
 				stringBuilder.AppendNameComment(member, indent);
-				handler(stringBuilder, typeSymbol, member, mockClassName, accessibility, indent);
+				handler(stringBuilder, typeSymbol, member, mockClassName, GetMemberAccessibility(member, accessibility), indent);
 				generatedCount++;
 			}
 
@@ -490,7 +501,7 @@ internal static class MockImplementationGenerator
 				}
 
 				stringBuilder.AppendNameComment(member, indent);
-				handler(stringBuilder, mockedTypeSymbol, member, mockClassName, accessibility, indent);
+				handler(stringBuilder, mockedTypeSymbol, member, mockClassName, GetMemberAccessibility(member, accessibility), indent);
 				generatedCount++;
 			}
 

@@ -1,9 +1,14 @@
 ﻿namespace MyNihongo.Mockurai.Models;
 
-internal sealed class MockedTypeSymbol(ITypeSymbol typeSymbol)
+internal sealed class MockedTypeSymbol(ITypeSymbol typeSymbol, IAssemblySymbol assembly)
 {
 	public readonly ITypeSymbol TypeSymbol = typeSymbol;
-	
+
+	/// <summary>
+	/// The assembly in which the mock is generated
+	/// </summary>
+	public readonly IAssemblySymbol Assembly = assembly;
+
 	/// <summary>
 	/// Even though class generic types differ from method generic types, compiler does not prevent it.
 	/// Therefore, we want to exclude repetitive types if they are present.

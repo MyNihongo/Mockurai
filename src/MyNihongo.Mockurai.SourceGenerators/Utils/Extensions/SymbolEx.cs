@@ -40,6 +40,28 @@ internal static class SymbolEx
 			}
 		}
 
+		/// <summary>
+		/// Whether the member can be mocked from <paramref name="assembly"/>: public members always, internal members only when the internals are visible to it
+		/// </summary>
+		public bool IsMockableFrom(IAssemblySymbol assembly)
+		{
+			if (@this.DeclaredAccessibility == Accessibility.Public)
+				return true;
+
+			if (!@this.DeclaredAccessibility.IsInternal)
+				return false;
+
+			var containingAssembly = @this.ContainingAssembly;
+			return containingAssembly is not null
+				&& (containingAssembly.IsSameAssembly(assembly) || containingAssembly.GivesAccessTo(assembly));
+		}
+
+		/// <summary>
+		/// Non-public interface members cannot be implemented implicitly
+		/// </summary>
+		public bool IsExplicitInterfaceImplementation =>
+			@this.ContainingType is { TypeKind: TypeKind.Interface } && @this.DeclaredAccessibility != Accessibility.Public;
+
 		public bool CanOverride => @this is { IsStatic: false, IsSealed: false } && (@this.IsOverride || @this.IsVirtual || @this.IsAbstract);
 
 		public bool TryGetIndexerProperty(out IPropertySymbol indexerProperty)
@@ -131,6 +153,15 @@ internal static class SymbolEx
 				_ => false,
 			});
 		}
+	}
+
+	extension(IAssemblySymbol? @this)
+	{
+		/// <summary>
+		/// Symbols might originate from different compilations, therefore the identities are compared
+		/// </summary>
+		public bool IsSameAssembly(IAssemblySymbol other) =>
+			@this is not null && @this.Identity.Equals(other.Identity);
 	}
 
 	extension(IMethodSymbol @this)

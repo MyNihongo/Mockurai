@@ -131,22 +131,21 @@ internal static class MockImplementationPropertyGenerator
 		private StringBuilder AppendPropertyDeclaration(IPropertySymbol propertySymbol)
 		{
 			stringBuilder
-				.AppendDeclaredAccessibility(propertySymbol)
-				.Append(' ')
-				.TryAppendOverride(propertySymbol)
+				.AppendProxyMemberModifiers(propertySymbol)
 				.AppendType(propertySymbol.Type)
 				.Append(' ');
 
 			if (propertySymbol.IsIndexer)
 			{
 				return stringBuilder
-					.Append("this[")
+					.AppendProxyMemberName(propertySymbol, "this")
+					.Append('[')
 					.AppendParameters(propertySymbol.Parameters)
 					.Append(']');
 			}
 
 			return stringBuilder
-				.Append(propertySymbol.Name);
+				.AppendProxyMemberName(propertySymbol);
 		}
 
 		private void AppendMethods(IMethodSymbol methodSymbol, MockedTypeSymbol mockedTypeSymbol, MockedMemberSymbol memberSymbol, int indent)

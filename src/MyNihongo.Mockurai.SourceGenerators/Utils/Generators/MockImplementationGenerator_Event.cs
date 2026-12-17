@@ -157,13 +157,11 @@ internal static class MockImplementationEventGenerator
 		private StringBuilder AppendEventDeclaration(IEventSymbol eventSymbol)
 		{
 			return stringBuilder
-				.AppendDeclaredAccessibility(eventSymbol)
-				.Append(' ')
-				.TryAppendOverride(eventSymbol)
+				.AppendProxyMemberModifiers(eventSymbol)
 				.Append("event ")
 				.AppendType(eventSymbol.Type)
 				.Append(' ')
-				.Append(eventSymbol.Name);
+				.AppendProxyMemberName(eventSymbol);
 		}
 
 		private void AppendMockMethods(IMethodSymbol methodSymbol, MockedTypeSymbol mockedTypeSymbol, MockedMemberSymbol memberSymbol, int indent)

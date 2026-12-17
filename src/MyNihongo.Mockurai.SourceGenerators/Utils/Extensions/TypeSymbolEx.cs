@@ -4,28 +4,28 @@ internal static class TypeSymbolEx
 {
 	extension(ITypeSymbol @this)
 	{
-		public IEnumerable<ISymbol> GetOverridableMembers()
+		public IEnumerable<ISymbol> GetOverridableMembers(IAssemblySymbol assembly)
 		{
 			HashSet<ISymbol>? overrides = null;
 			var getOverrides = () => overrides ??= new HashSet<ISymbol>(SymbolEqualityComparer.Default);
 
-			foreach (var member in GetMembers(@this, getOverrides))
+			foreach (var member in GetMembers(@this, assembly, getOverrides))
 				yield return member;
 
 			var baseType = @this;
 			while (baseType.TryGetBaseType(out baseType))
 			{
-				foreach (var member in GetMembers(baseType, getOverrides))
+				foreach (var member in GetMembers(baseType, assembly, getOverrides))
 					yield return member;
 			}
 
 			yield break;
 
-			static IEnumerable<ISymbol> GetMembers(ITypeSymbol symbol, Func<HashSet<ISymbol>> overrides)
+			static IEnumerable<ISymbol> GetMembers(ITypeSymbol symbol, IAssemblySymbol assembly, Func<HashSet<ISymbol>> overrides)
 			{
 				foreach (var member in symbol.GetMembers())
 				{
-					if (member.IsPublic && member.CanOverride)
+					if (member.CanOverride && member.IsMockableFrom(assembly))
 					{
 						if (!overrides().Contains(member))
 							yield return member;
@@ -62,24 +62,24 @@ internal static class TypeSymbolEx
 			return false;
 		}
 
-		public IEnumerable<ISymbol> GetInterfaceMembers()
+		public IEnumerable<ISymbol> GetInterfaceMembers(IAssemblySymbol assembly)
 		{
-			foreach (var member in GetMembers(@this))
+			foreach (var member in GetMembers(@this, assembly))
 				yield return member;
 
 			foreach (var interfaceSymbol in @this.AllInterfaces)
 			{
-				foreach (var member in GetMembers(interfaceSymbol))
+				foreach (var member in GetMembers(interfaceSymbol, assembly))
 					yield return member;
 			}
 
 			yield break;
 
-			static IEnumerable<ISymbol> GetMembers(ITypeSymbol typeSymbol)
+			static IEnumerable<ISymbol> GetMembers(ITypeSymbol typeSymbol, IAssemblySymbol assembly)
 			{
 				foreach (var member in typeSymbol.GetMembers())
 				{
-					if (!member.IsStatic)
+					if (!member.IsStatic && member.IsMockableFrom(assembly))
 						yield return member;
 				}
 			}
@@ -89,13 +89,13 @@ internal static class TypeSymbolEx
 		/// Returns members that prevent compilation, but are not relevant to mocking (e.g. abstract members of parent classes).
 		/// </summary>
 		/// <returns>Enumeration of irrelevant members that must be overriden.</returns>
-		public IEnumerable<ISymbol> GetIrrelevantOverridableMembers()
+		public IEnumerable<ISymbol> GetIrrelevantOverridableMembers(IAssemblySymbol assembly)
 		{
 			if (@this.TypeKind != TypeKind.Class)
 				return [];
 
 			return @this.GetMembers()
-				.Where(static x => !x.IsPublic && x.IsAbstract);
+				.Where(x => x.IsAbstract && !x.IsMockableFrom(assembly));
 		}
 	}
 
@@ -255,6 +255,33 @@ internal static class TypeSymbolEx
 			return symbol.ContainingType.TypeKind == TypeKind.Class && symbol.CanOverride
 				? @this.Append("override ")
 				: @this;
+		}
+
+		/// <summary>
+		/// Appends the accessibility and <c>override</c> modifiers of a proxy member.
+		/// Explicit interface implementations have no modifiers.
+		/// Internal members are mocked only if their internals are visible, therefore their accessibility never changes (e.g. <c>protected internal</c> stays as is).
+		/// </summary>
+		public StringBuilder AppendProxyMemberModifiers(ISymbol symbol)
+		{
+			if (symbol.IsExplicitInterfaceImplementation)
+				return @this;
+
+			return @this
+				.AppendDeclaredAccessibility(symbol)
+				.Append(' ')
+				.TryAppendOverride(symbol);
+		}
+
+		/// <summary>
+		/// Appends the name of a proxy member, which is prefixed with the interface name for explicit interface implementations
+		/// </summary>
+		public StringBuilder AppendProxyMemberName(ISymbol symbol, string? name = null)
+		{
+			if (symbol.IsExplicitInterfaceImplementation)
+				@this.AppendType(symbol.ContainingType).Append('.');
+
+			return @this.Append(name ?? symbol.Name);
 		}
 
 		public StringBuilder AppendItSetupType(ITypeSymbol typeSymbol, bool isNullable = false, string? typeOverride = null)
