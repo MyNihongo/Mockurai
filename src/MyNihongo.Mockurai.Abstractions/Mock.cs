@@ -3,7 +3,7 @@
 /// <summary>
 /// Provides methods for creating mock instances of objects for testing purposes.
 /// </summary>
-public sealed class Mock
+public sealed partial class Mock
 {
 	/// <summary>
 	/// Creates and returns a mock wrapper of type <typeparamref name="T"/> for testing purposes.

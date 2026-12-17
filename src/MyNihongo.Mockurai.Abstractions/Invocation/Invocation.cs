@@ -88,7 +88,7 @@ public sealed class Invocation : IInvocationVerify
 			: invocations.NullIfEmpty();
 	}
 
-	private sealed class Item : IInvocation
+	private sealed class Item : IMatchableInvocation
 	{
 		private readonly Invocation _invocation;
 
@@ -101,6 +101,8 @@ public sealed class Invocation : IInvocationVerify
 		public long Index { get; }
 
 		public bool IsVerified { get; set; }
+
+		public bool Matches(object?[] parameters) => true;
 
 		public override string ToString()
 		{
