@@ -50,6 +50,23 @@ internal static class TypeSymbolEx
 			}
 		}
 
+		/// <summary>
+		/// Whether the type cannot be exposed outside its assembly: the type itself, any of its containing types,
+		/// any generic type argument or an array element type is internal
+		/// </summary>
+		public bool IsEffectivelyInternalType
+		{
+			get
+			{
+				return @this switch
+				{
+					IArrayTypeSymbol x => x.ElementType.IsEffectivelyInternalType,
+					INamedTypeSymbol x => x.IsEffectivelyInternal || x.TypeArguments.Any(static y => y.IsEffectivelyInternalType),
+					_ => false,
+				};
+			}
+		}
+
 		public bool TryGetBaseType(out ITypeSymbol baseType)
 		{
 			if (@this.BaseType is not null && @this.BaseType.SpecialType != SpecialType.System_Object)
