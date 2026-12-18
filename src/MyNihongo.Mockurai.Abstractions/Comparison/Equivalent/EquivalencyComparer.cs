@@ -15,6 +15,8 @@ public class EquivalencyComparer
 	private readonly FieldInfo[]? _fields;
 	private readonly ConcurrentDictionary<Type, EquivalencyComparer> _nestedComparers = new();
 	private readonly Type _type;
+	private readonly Type? _elementType;
+	private readonly MethodInfo? _toArrayMethod;
 	private readonly bool _isEnumerable, _isComparedByEquivalency;
 
 	/// <summary>
@@ -26,13 +28,24 @@ public class EquivalencyComparer
 	{
 		_type = type;
 
-		_isComparedByEquivalency = !ImplementsComparable(type) && !ImplementsEquatable(type);
+		// Memory<T> and ReadOnlyMemory<T> are compared by their content
+		if (TryGetMemoryToArrayMethod(type, out _toArrayMethod))
+		{
+			_isComparedByEquivalency = _isEnumerable = true;
+			_elementType = type.GetGenericArguments()[0];
+			return;
+		}
+
+		_isComparedByEquivalency = IsComparedByEquivalency(type);
 		if (!_isComparedByEquivalency)
 			return;
 
 		_isEnumerable = type.IsAssignableTo(typeof(IEnumerable));
 		if (_isEnumerable)
+		{
+			_elementType = type.TryGetElementType();
 			return;
+		}
 
 		const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance;
 
@@ -96,8 +109,20 @@ public class EquivalencyComparer
 			else
 			{
 				int xCount = 0, yCount = 0;
-				IEnumerable xEnumerable = (IEnumerable)x, yEnumerable = (IEnumerable)y;
-				var elementType = _type.TryGetElementType();
+				IEnumerable xEnumerable, yEnumerable;
+
+				if (_toArrayMethod is not null)
+				{
+					xEnumerable = (IEnumerable)_toArrayMethod.Invoke(x, null)!;
+					yEnumerable = (IEnumerable)_toArrayMethod.Invoke(y, null)!;
+				}
+				else
+				{
+					xEnumerable = (IEnumerable)x;
+					yEnumerable = (IEnumerable)y;
+				}
+
+				var elementType = _elementType;
 
 				IEnumerator xEnumerator = xEnumerable.GetEnumerator(), yEnumerator = yEnumerable.GetEnumerator();
 
@@ -165,6 +190,36 @@ public class EquivalencyComparer
 		return type.IsAssignableTo(typeof(IComparable));
 	}
 
+	/// <summary>
+	/// Collections (e.g. ArraySegment&lt;T&gt;, ImmutableArray&lt;T&gt;) and memory types are compared by their content,
+	/// even if they implement <see cref="IEquatable{T}"/>, because their equality compares references
+	/// </summary>
+	private static bool IsComparedByEquivalency(Type type)
+	{
+		if (ImplementsComparable(type))
+			return false;
+
+		return !ImplementsEquatable(type)
+			|| type.IsAssignableTo(typeof(IEnumerable))
+			|| TryGetMemoryToArrayMethod(type, out _);
+	}
+
+	private static bool TryGetMemoryToArrayMethod(Type type, out MethodInfo? toArrayMethod)
+	{
+		if (type.IsGenericType)
+		{
+			var genericType = type.GetGenericTypeDefinition();
+			if (genericType == typeof(Memory<>) || genericType == typeof(ReadOnlyMemory<>))
+			{
+				toArrayMethod = type.GetMethod(nameof(Memory<>.ToArray), Type.EmptyTypes);
+				return toArrayMethod is not null;
+			}
+		}
+
+		toArrayMethod = null;
+		return false;
+	}
+
 	private static bool ImplementsEquatable(Type type)
 	{
 		return type.GetInterface(typeof(IEquatable<>).Name) is not null;
@@ -193,6 +248,11 @@ public class EquivalencyComparer
 		{
 			if (comparableResult != 0)
 				result.Add(path, xValue.SerializeToJson(), yValue.SerializeToJson());
+		}
+		else if (recursive && IsComparedByEquivalency(type))
+		{
+			var equalityComparer = _nestedComparers.GetOrAdd(type, static x => new EquivalencyComparer(x));
+			equalityComparer.Equivalent(xValue, yValue, result, path);
 		}
 		else if (ImplementsEquatable(type))
 		{
