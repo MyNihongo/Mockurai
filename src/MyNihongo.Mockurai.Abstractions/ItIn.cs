@@ -46,6 +46,25 @@ public readonly ref struct ItIn<T>
 	}
 
 	/// <summary>
+	/// Matches arguments that are structurally equivalent to <paramref name="value"/>, configured with <paramref name="options"/>,
+	/// e.g. <c>options => options.Ignore(x => x.Prop1).Ignore(x => x.Prop2)</c>.
+	/// </summary>
+	/// <param name="value">The reference value to compare against.</param>
+	/// <param name="options">Configures the comparison, e.g. members to ignore.</param>
+	/// <param name="useJsonSnapshot">
+	/// Set to <see langword="false"/> if <typeparamref name="T"/> cannot be correctly
+	/// serialized or deserialized to JSON (e.g. contains circular references, custom converters, or non-serializable members).
+	/// </param>
+	public static ItIn<T> Equivalent(T value, Func<EquivalencyOptions<T>, EquivalencyOptions<T>> options, bool useJsonSnapshot = true)
+	{
+		var setupType = useJsonSnapshot ? SetupType.Equivalent : SetupType.Value;
+		var equivalencyOptions = EquivalencyOptions<T>.Create(options);
+		var equalityKey = (value, equivalencyOptions.GetKey());
+
+		return new ItIn<T>(x => EquivalencyComparer<T>.Equivalent(value, x, equivalencyOptions), setupType, () => value.SerializeToJson(limitLength: true), equalityKey: equalityKey);
+	}
+
+	/// <summary>
 	/// Matches arguments that satisfy the supplied <paramref name="predicate"/> expression.
 	/// The expression tree is used for setup-identity comparison so that duplicate setups overwrite.
 	/// </summary>

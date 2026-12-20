@@ -13,7 +13,7 @@ public class EquivalencyComparer
 {
 	private readonly PropertyInfo[]? _properties;
 	private readonly FieldInfo[]? _fields;
-	private readonly ConcurrentDictionary<Type, EquivalencyComparer> _nestedComparers = new();
+	private readonly ConcurrentDictionary<(Type, bool), EquivalencyComparer> _nestedComparers = new();
 	private readonly Type _type;
 	private readonly Type? _elementType;
 	private readonly MethodInfo? _toArrayMethod;
@@ -25,6 +25,19 @@ public class EquivalencyComparer
 	/// </summary>
 	/// <param name="type">The runtime type whose values will be compared by this instance.</param>
 	protected EquivalencyComparer(in Type type)
+		: this(type, isStructural: false)
+	{
+	}
+
+	/// <summary>
+	/// Initializes a new instance of the <see cref="EquivalencyComparer"/> class for the specified type.
+	/// </summary>
+	/// <param name="type">The runtime type whose values will be compared by this instance.</param>
+	/// <param name="isStructural">
+	/// Set to <see langword="true"/> to compare members even if <paramref name="type"/> implements <see cref="IEquatable{T}"/>
+	/// (required when some of its members are ignored).
+	/// </param>
+	private protected EquivalencyComparer(in Type type, in bool isStructural)
 	{
 		_type = type;
 
@@ -36,7 +49,10 @@ public class EquivalencyComparer
 			return;
 		}
 
-		_isComparedByEquivalency = IsComparedByEquivalency(type);
+		_isComparedByEquivalency = isStructural
+			? !ImplementsComparable(type)
+			: IsComparedByEquivalency(type);
+
 		if (!_isComparedByEquivalency)
 			return;
 
@@ -63,6 +79,11 @@ public class EquivalencyComparer
 	/// <returns>The same <paramref name="result"/> instance, populated with any differences found.</returns>
 	protected ComparisonResult Equivalent(in object? x, in object? y, in ComparisonResult result, in string? path)
 	{
+		return Equivalent(x, y, result, path, ignoredPaths: null);
+	}
+
+	private protected ComparisonResult Equivalent(in object? x, in object? y, in ComparisonResult result, in string? path, EquivalencyIgnoredPaths? ignoredPaths)
+	{
 		if (_properties is not null)
 		{
 			foreach (var property in _properties)
@@ -71,10 +92,13 @@ public class EquivalencyComparer
 					? $"{path}.{property.Name}"
 					: property.Name;
 
+				if (ignoredPaths is not null && ignoredPaths.IsIgnored(propertyPath))
+					continue;
+
 				var xValue = property.GetValue(x);
 				var yValue = property.GetValue(y);
 
-				CompareRecursively(xValue, yValue, propertyPath, property.PropertyType, result);
+				CompareRecursively(xValue, yValue, propertyPath, property.PropertyType, result, ignoredPaths);
 			}
 		}
 
@@ -86,10 +110,13 @@ public class EquivalencyComparer
 					? $"{path}.{field.Name}"
 					: field.Name;
 
+				if (ignoredPaths is not null && ignoredPaths.IsIgnored(fieldPath))
+					continue;
+
 				var xValue = field.GetValue(x);
 				var yValue = field.GetValue(y);
 
-				CompareRecursively(xValue, yValue, fieldPath, field.FieldType, result);
+				CompareRecursively(xValue, yValue, fieldPath, field.FieldType, result, ignoredPaths);
 			}
 		}
 
@@ -154,8 +181,12 @@ public class EquivalencyComparer
 							continue;
 						}
 
-						var equalityComparer = _nestedComparers.GetOrAdd(elementType, static x => new EquivalencyComparer(x));
-						equalityComparer.Equivalent(xValue, yValue, result, $"{propertyPath}[{xCount - 1}]");
+						var elementPath = $"{propertyPath}[{xCount - 1}]";
+						if (ignoredPaths is not null && ignoredPaths.IsIgnored(elementPath))
+							continue;
+
+						var equalityComparer = GetNestedComparer(elementType, elementPath, ignoredPaths);
+						equalityComparer.Equivalent(xValue, yValue, result, elementPath, ignoredPaths);
 					}
 
 					if (yEnumerator.MoveNext())
@@ -232,8 +263,14 @@ public class EquivalencyComparer
 			: path;
 	}
 
+	private EquivalencyComparer GetNestedComparer(Type type, string path, EquivalencyIgnoredPaths? ignoredPaths)
+	{
+		var isStructural = ignoredPaths is not null && ignoredPaths.HasIgnoredDescendant(path);
+		return _nestedComparers.GetOrAdd((type, isStructural), static x => new EquivalencyComparer(x.Item1, x.Item2));
+	}
+
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	private void CompareRecursively(object? xValue, object? yValue, string path, Type type, in ComparisonResult result, bool recursive = true)
+	private void CompareRecursively(object? xValue, object? yValue, string path, Type type, in ComparisonResult result, EquivalencyIgnoredPaths? ignoredPaths = null, bool recursive = true)
 	{
 		if (xValue is null)
 		{
@@ -249,10 +286,10 @@ public class EquivalencyComparer
 			if (comparableResult != 0)
 				result.Add(path, xValue.SerializeToJson(), yValue.SerializeToJson());
 		}
-		else if (recursive && IsComparedByEquivalency(type))
+		else if (recursive && (IsComparedByEquivalency(type) || (ignoredPaths is not null && ignoredPaths.HasIgnoredDescendant(path))))
 		{
-			var equalityComparer = _nestedComparers.GetOrAdd(type, static x => new EquivalencyComparer(x));
-			equalityComparer.Equivalent(xValue, yValue, result, path);
+			var equalityComparer = GetNestedComparer(type, path, ignoredPaths);
+			equalityComparer.Equivalent(xValue, yValue, result, path, ignoredPaths);
 		}
 		else if (ImplementsEquatable(type))
 		{
@@ -261,8 +298,8 @@ public class EquivalencyComparer
 		}
 		else if (recursive)
 		{
-			var equalityComparer = _nestedComparers.GetOrAdd(type, static x => new EquivalencyComparer(x));
-			equalityComparer.Equivalent(xValue, yValue, result, path);
+			var equalityComparer = GetNestedComparer(type, path, ignoredPaths);
+			equalityComparer.Equivalent(xValue, yValue, result, path, ignoredPaths);
 		}
 	}
 
@@ -296,11 +333,33 @@ public sealed class EquivalencyComparer<T> : EquivalencyComparer, IEquivalencyCo
 	/// <summary>
 	/// Gets the shared default instance of the comparer for type <typeparamref name="T"/>.
 	/// </summary>
-	public static readonly EquivalencyComparer<T> Default = new();
+	public static readonly EquivalencyComparer<T> Default = new(isStructural: false);
 
-	private EquivalencyComparer()
-		: base(typeof(T))
+	/// <summary>
+	/// Compares members even if <typeparamref name="T"/> implements <see cref="IEquatable{T}"/> (required for ignored members)
+	/// </summary>
+	private static readonly EquivalencyComparer<T> Structural = new(isStructural: true);
+
+	private EquivalencyComparer(bool isStructural)
+		: base(typeof(T), isStructural)
 	{
+	}
+
+	/// <summary>
+	/// Compares two values of type <typeparamref name="T"/> for structural equivalence using the supplied <paramref name="options"/>.
+	/// </summary>
+	/// <param name="x">The expected value.</param>
+	/// <param name="y">The actual value.</param>
+	/// <param name="options">The options, e.g. members to ignore.</param>
+	/// <returns>A <see cref="ComparisonResult"/> describing any detected differences.</returns>
+	public static ComparisonResult Equivalent(T? x, T? y, EquivalencyOptions<T> options)
+	{
+		var ignoredPaths = options.IgnoredPaths;
+		if (ignoredPaths is null)
+			return Default.Equivalent(x, y);
+
+		var result = new ComparisonResult();
+		return Structural.Equivalent(x, y, result, path: null, ignoredPaths);
 	}
 
 	/// <summary>
