@@ -13,7 +13,7 @@ internal static class MockInvocationGenerator
 			.AppendLine("#nullable enable")
 			.Append("namespace ").Append(result.Options.RootNamespace).AppendLine(";")
 			.AppendLine()
-			.Append("public sealed class ").Append(className).AppendLine(" : IInvocationVerify")
+			.Append(methodSymbol.GetSharedClassAccessibility()).Append(" sealed class ").Append(className).AppendLine(" : IInvocationVerify")
 			.AppendLine("{")
 			.Indent(1).AppendLine("private readonly string _name;")
 			.Indent(1).Append("private readonly string? ").CreatePrefixFields(methodSymbol).AppendLine(";")
