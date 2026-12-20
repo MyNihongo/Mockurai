@@ -13,7 +13,7 @@ internal static class MockSetupGenerator
 			.AppendLine("#nullable enable")
 			.Append("namespace ").Append(result.Options.RootNamespace).AppendLine(";")
 			.AppendLine()
-			.Append("public sealed class ").Append(className).Append(" : ").CreateInterfaceDerivedFrom(methodSymbol, returnType).AppendLine()
+			.Append(methodSymbol.GetSharedClassAccessibility()).Append(" sealed class ").Append(className).Append(" : ").CreateInterfaceDerivedFrom(methodSymbol, returnType).AppendLine()
 			.AppendLine("{")
 			.CreateFields(parameterSplit, indent: 1).AppendLine()
 			.AppendLine()

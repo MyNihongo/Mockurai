@@ -46,6 +46,17 @@ internal static class MethodSymbolEx
 			return result.Length > 0;
 		}
 
+		/// <summary>
+		/// Setup and invocation classes are shared per parameter types, so they must be internal if any parameter type is internal.
+		/// The return type is not checked, because it is a generic type parameter of the shared class
+		/// </summary>
+		public string GetSharedClassAccessibility()
+		{
+			return @this.Parameters.Any(static x => x.Type.IsEffectivelyInternalType)
+				? "internal"
+				: "public";
+		}
+
 		public ITypeSymbol? TryGetReturnType()
 		{
 			return @this.GetReturnTypeMetadata().ReturnType;
